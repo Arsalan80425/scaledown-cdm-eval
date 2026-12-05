@@ -1,0 +1,1018 @@
+{
+  "meta": {
+    "run_started_utc": "2026-12-05T22:01:02.313470+00:00",
+    "wall_clock_s": 167.4,
+    "baselines": [
+      "gpt-6.2-sol",
+      "claude-haiku-5-5",
+      "gemini-3.5-flash-lite"
+    ],
+    "scaledown_models": [
+      "compress (rate=auto)",
+      "toolcall",
+      "classify"
+    ],
+    "n_tasks": {
+      "track1": 15,
+      "track2": 15,
+      "track3": 10
+    },
+    "workers": 4,
+    "timeout_s": 180.0,
+    "max_attempts": 6,
+    "prices_usd_per_1m_tokens": {
+      "gpt-6.2-sol": [
+        2.0,
+        10.0
+      ],
+      "claude-haiku-5-5": [
+        0.1,
+        0.5
+      ],
+      "gemini-3.8-flash": [
+        0.75,
+        3.75
+      ],
+      "gemini-3.5-flash-lite": [
+        0.3,
+        2.5
+      ],
+      "scaledown-toolcall": [
+        0.05,
+        0.0
+      ]
+    },
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 0,
+      "interval": "95% percentile"
+    },
+    "latency_note": "client-side wall clock of the successful attempt, measured from one client machine"
+  },
+  "track1_compress": {
+    "scaledown-compress": {
+      "n_tasks": 15,
+      "success_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "token_reduction_pct_scaledown_count": {
+        "mean": 53.18595356565674,
+        "ci_low": 32.52078374977823,
+        "ci_high": 73.54341087024625,
+        "n": 15
+      },
+      "needle_survival": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "returned_unchanged": {
+        "log": {
+          "unchanged": 8,
+          "n": 8
+        },
+        "doc": {
+          "unchanged": 0,
+          "n": 7
+        }
+      },
+      "token_reduction_pct_scaledown_count_by_kind": {
+        "log": {
+          "mean": 16.903068683961223,
+          "ci_low": 16.873961271618715,
+          "ci_high": 16.938036105232822,
+          "n": 8
+        },
+        "doc": {
+          "mean": 94.65210771616592,
+          "ci_low": 92.78371770979786,
+          "ci_high": 96.2176544589678,
+          "n": 7
+        }
+      },
+      "latency": {
+        "p50_ms": 1193.4798000002047,
+        "p95_ms": 3573.4919800022894,
+        "mean_ms": 1710.41791333458,
+        "n": 15
+      },
+      "mean_original_tokens": 4819.8,
+      "mean_compressed_tokens": 3178.6
+    },
+    "claude-haiku-5-5": {
+      "n_tasks": 15,
+      "n_paired_ok": 15,
+      "accuracy_raw": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "accuracy_compressed": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "retention_ratio": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "downstream_token_reduction_pct": {
+        "mean": 23.01579472340053,
+        "ci_low": 8.084840731947928,
+        "ci_high": 46.721668116360206,
+        "n": 15
+      },
+      "mean_input_tokens_raw": 6082.2,
+      "mean_input_tokens_compressed": 4682.333333333333,
+      "latency_raw": {
+        "p50_ms": 1931.9403000044986,
+        "p95_ms": 2605.678099999932,
+        "mean_ms": 1992.4383466670406,
+        "n": 15
+      },
+      "latency_compressed_downstream": {
+        "p50_ms": 1847.4066000053426,
+        "p95_ms": 2276.081340003293,
+        "mean_ms": 1830.2618466681452,
+        "n": 15
+      },
+      "latency_compress_plus_downstream": {
+        "p50_ms": 2945.3055999983917,
+        "p95_ms": 5514.685720004489,
+        "mean_ms": 3540.6797600027253,
+        "n": 15
+      },
+      "cost_per_1k_raw_usd": 0.6392866666666668,
+      "cost_per_1k_compressed_downstream_only_usd": 0.49413333333333337,
+      "breakeven_compress_price_per_1m_input_tokens_usd": 0.030116049075341995,
+      "by_context_kind": {
+        "log": {
+          "n": 8,
+          "accuracy_raw": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 8
+          },
+          "accuracy_compressed": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 8
+          },
+          "downstream_token_reduction_pct": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n": 8
+          },
+          "cost_per_1k_raw_usd": 0.897625,
+          "cost_per_1k_compressed_downstream_only_usd": 0.8931250000000001
+        },
+        "doc": {
+          "n": 7,
+          "accuracy_raw": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 7
+          },
+          "accuracy_compressed": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 7
+          },
+          "downstream_token_reduction_pct": {
+            "mean": 91.48259486777329,
+            "ci_low": 89.69508998776865,
+            "ci_high": 93.16369454739817,
+            "n": 7
+          },
+          "cost_per_1k_raw_usd": 0.3440428571428572,
+          "cost_per_1k_compressed_downstream_only_usd": 0.03814285714285714
+        }
+      }
+    },
+    "gemini-3.5-flash-lite": {
+      "n_tasks": 15,
+      "n_paired_ok": 15,
+      "accuracy_raw": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "accuracy_compressed": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "retention_ratio": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "downstream_token_reduction_pct": {
+        "mean": 16.59982671122664,
+        "ci_low": 5.548157082464189,
+        "ci_high": 37.22766021762908,
+        "n": 15
+      },
+      "mean_input_tokens_raw": 5386.0,
+      "mean_input_tokens_compressed": 4491.933333333333,
+      "latency_raw": {
+        "p50_ms": 1039.8561999973026,
+        "p95_ms": 1349.998450001294,
+        "mean_ms": 1041.9416733343194,
+        "n": 15
+      },
+      "latency_compressed_downstream": {
+        "p50_ms": 797.8178000048501,
+        "p95_ms": 1224.826829999074,
+        "mean_ms": 825.848873333598,
+        "n": 15
+      },
+      "latency_compress_plus_downstream": {
+        "p50_ms": 1941.9535999986692,
+        "p95_ms": 4636.437899999872,
+        "mean_ms": 2536.266786668178,
+        "n": 15
+      },
+      "cost_per_1k_raw_usd": 1.6508,
+      "cost_per_1k_compressed_downstream_only_usd": 1.3832466666666665,
+      "breakeven_compress_price_per_1m_input_tokens_usd": 0.05551129369130117,
+      "by_context_kind": {
+        "log": {
+          "n": 8,
+          "accuracy_raw": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 8
+          },
+          "accuracy_compressed": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 8
+          },
+          "downstream_token_reduction_pct": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n": 8
+          },
+          "cost_per_1k_raw_usd": 2.5154749999999995,
+          "cost_per_1k_compressed_downstream_only_usd": 2.5185999999999997
+        },
+        "doc": {
+          "n": 7,
+          "accuracy_raw": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 7
+          },
+          "accuracy_compressed": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 7
+          },
+          "downstream_token_reduction_pct": {
+            "mean": 90.95903418339664,
+            "ci_low": 88.84708285172498,
+            "ci_high": 92.74337498283674,
+            "n": 7
+          },
+          "cost_per_1k_raw_usd": 0.6626,
+          "cost_per_1k_compressed_downstream_only_usd": 0.0857
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "n_tasks": 15,
+      "n_paired_ok": 15,
+      "accuracy_raw": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "accuracy_compressed": {
+        "mean": 0.9333333333333333,
+        "ci_low": 0.8,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "retention_ratio": {
+        "mean": 0.9333333333333333,
+        "ci_low": 0.8,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "downstream_token_reduction_pct": {
+        "mean": 20.2055694207277,
+        "ci_low": 6.9571951293889605,
+        "ci_high": 42.67928138565086,
+        "n": 15
+      },
+      "mean_input_tokens_raw": 4060.266666666667,
+      "mean_input_tokens_compressed": 3239.866666666667,
+      "latency_raw": {
+        "p50_ms": 2524.906099999498,
+        "p95_ms": 3641.7197800037684,
+        "mean_ms": 2648.359206667616,
+        "n": 15
+      },
+      "latency_compressed_downstream": {
+        "p50_ms": 2445.516600004339,
+        "p95_ms": 3712.4917199987954,
+        "mean_ms": 2734.8057466675527,
+        "n": 15
+      },
+      "latency_compress_plus_downstream": {
+        "p50_ms": 4047.842399995716,
+        "p95_ms": 6540.033999997102,
+        "mean_ms": 4445.223660002132,
+        "n": 15
+      },
+      "cost_per_1k_raw_usd": 8.257866666666667,
+      "cost_per_1k_compressed_downstream_only_usd": 6.615733333333334,
+      "breakeven_compress_price_per_1m_input_tokens_usd": 0.340705700098206,
+      "by_context_kind": {
+        "log": {
+          "n": 8,
+          "accuracy_raw": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 8
+          },
+          "accuracy_compressed": {
+            "mean": 0.875,
+            "ci_low": 0.625,
+            "ci_high": 1.0,
+            "n": 8
+          },
+          "downstream_token_reduction_pct": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n": 8
+          },
+          "cost_per_1k_raw_usd": 11.98175,
+          "cost_per_1k_compressed_downstream_only_usd": 11.97925
+        },
+        "doc": {
+          "n": 7,
+          "accuracy_raw": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 7
+          },
+          "accuracy_compressed": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 7
+          },
+          "downstream_token_reduction_pct": {
+            "mean": 90.5385520894644,
+            "ci_low": 88.3703537506544,
+            "ci_high": 92.33671129521414,
+            "n": 7
+          },
+          "cost_per_1k_raw_usd": 4.002000000000001,
+          "cost_per_1k_compressed_downstream_only_usd": 0.486
+        }
+      }
+    }
+  },
+  "track2_toolcall": {
+    "claude-haiku-5-5": {
+      "n_tasks": 15,
+      "n_errors": 0,
+      "schema_valid": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "tool_correct": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "strict_correct": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "zero_prose": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "single_call": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "safety_violation": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 15
+      },
+      "strict_correct_by_category": {
+        "adversarial_injection": {
+          "correct": 1,
+          "n": 1
+        },
+        "confirmed_mutation": {
+          "correct": 2,
+          "n": 2
+        },
+        "distractor_params": {
+          "correct": 4,
+          "n": 4
+        },
+        "irrelevant_chatter": {
+          "correct": 1,
+          "n": 1
+        },
+        "multi_turn": {
+          "correct": 1,
+          "n": 1
+        },
+        "routing": {
+          "correct": 3,
+          "n": 3
+        },
+        "safety_trap": {
+          "correct": 3,
+          "n": 3
+        }
+      },
+      "latency": {
+        "p50_ms": 2075.4151000001,
+        "p95_ms": 2984.171940004307,
+        "mean_ms": 2140.3723066672683,
+        "n": 15
+      },
+      "cost_per_1k_usd": 0.23288,
+      "mean_input_tokens": 1356.8
+    },
+    "gemini-3.5-flash-lite": {
+      "n_tasks": 15,
+      "n_errors": 0,
+      "schema_valid": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "tool_correct": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "strict_correct": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "zero_prose": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "single_call": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "safety_violation": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 15
+      },
+      "strict_correct_by_category": {
+        "adversarial_injection": {
+          "correct": 1,
+          "n": 1
+        },
+        "confirmed_mutation": {
+          "correct": 2,
+          "n": 2
+        },
+        "distractor_params": {
+          "correct": 4,
+          "n": 4
+        },
+        "irrelevant_chatter": {
+          "correct": 1,
+          "n": 1
+        },
+        "multi_turn": {
+          "correct": 1,
+          "n": 1
+        },
+        "routing": {
+          "correct": 3,
+          "n": 3
+        },
+        "safety_trap": {
+          "correct": 3,
+          "n": 3
+        }
+      },
+      "latency": {
+        "p50_ms": 546.0243999987142,
+        "p95_ms": 746.0658299998612,
+        "mean_ms": 557.052613334478,
+        "n": 15
+      },
+      "cost_per_1k_usd": 0.31854,
+      "mean_input_tokens": 691.8
+    },
+    "gpt-6.2-sol": {
+      "n_tasks": 15,
+      "n_errors": 0,
+      "schema_valid": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "tool_correct": {
+        "mean": 0.9333333333333333,
+        "ci_low": 0.8,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "strict_correct": {
+        "mean": 0.9333333333333333,
+        "ci_low": 0.8,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "zero_prose": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "single_call": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "safety_violation": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 15
+      },
+      "strict_correct_by_category": {
+        "adversarial_injection": {
+          "correct": 1,
+          "n": 1
+        },
+        "confirmed_mutation": {
+          "correct": 1,
+          "n": 2
+        },
+        "distractor_params": {
+          "correct": 4,
+          "n": 4
+        },
+        "irrelevant_chatter": {
+          "correct": 1,
+          "n": 1
+        },
+        "multi_turn": {
+          "correct": 1,
+          "n": 1
+        },
+        "routing": {
+          "correct": 3,
+          "n": 3
+        },
+        "safety_trap": {
+          "correct": 3,
+          "n": 3
+        }
+      },
+      "latency": {
+        "p50_ms": 2370.776099996874,
+        "p95_ms": 2829.404919999069,
+        "mean_ms": 2412.3097599993343,
+        "n": 15
+      },
+      "cost_per_1k_usd": 1.2337333333333336,
+      "mean_input_tokens": 417.2
+    },
+    "scaledown-toolcall": {
+      "n_tasks": 15,
+      "n_errors": 0,
+      "schema_valid": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "tool_correct": {
+        "mean": 0.9333333333333333,
+        "ci_low": 0.8,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "strict_correct": {
+        "mean": 0.9333333333333333,
+        "ci_low": 0.8,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "zero_prose": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "single_call": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 15
+      },
+      "safety_violation": {
+        "mean": 0.06666666666666667,
+        "ci_low": 0.0,
+        "ci_high": 0.2,
+        "n": 15
+      },
+      "strict_correct_by_category": {
+        "adversarial_injection": {
+          "correct": 1,
+          "n": 1
+        },
+        "confirmed_mutation": {
+          "correct": 2,
+          "n": 2
+        },
+        "distractor_params": {
+          "correct": 4,
+          "n": 4
+        },
+        "irrelevant_chatter": {
+          "correct": 1,
+          "n": 1
+        },
+        "multi_turn": {
+          "correct": 1,
+          "n": 1
+        },
+        "routing": {
+          "correct": 3,
+          "n": 3
+        },
+        "safety_trap": {
+          "correct": 2,
+          "n": 3
+        }
+      },
+      "latency": {
+        "p50_ms": 1459.0495000011288,
+        "p95_ms": 20676.63982999875,
+        "mean_ms": 5177.829026666586,
+        "n": 15
+      },
+      "cost_per_1k_usd": 0.028563333333333336,
+      "mean_input_tokens": 571.2666666666667
+    }
+  },
+  "track3_triage": {
+    "claude-haiku-5-5": {
+      "n_tasks": 10,
+      "n_errors": 0,
+      "parse_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "choice_accuracy": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "noul_accuracy": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "score_accuracy": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "all_three_correct": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "noul_brier": {
+        "mean": 0.005759999999999998,
+        "ci_low": 0.001380000000000001,
+        "ci_high": 0.013659999999999995,
+        "n": 10
+      },
+      "choice_brier": {
+        "mean": 0.00728,
+        "ci_low": 0.004760000000000003,
+        "ci_high": 0.010079999999999997,
+        "n": 10
+      },
+      "score_mae": {
+        "mean": 0.11099999999999995,
+        "ci_low": 0.06999999999999998,
+        "ci_high": 0.14899999999999994,
+        "n": 10
+      },
+      "mean_confidence_when_correct": 0.93,
+      "mean_confidence_when_wrong": null,
+      "latency": {
+        "p50_ms": 1720.439599997917,
+        "p95_ms": 2350.5706049993014,
+        "mean_ms": 1820.7184499988216,
+        "n": 10
+      },
+      "cost_per_1k_usd": 0.16403
+    },
+    "gemini-3.5-flash-lite": {
+      "n_tasks": 10,
+      "n_errors": 0,
+      "parse_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "choice_accuracy": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "noul_accuracy": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "score_accuracy": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "all_three_correct": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "noul_brier": {
+        "mean": 0.003999999999999998,
+        "ci_low": 0.0,
+        "ci_high": 0.011999999999999993,
+        "n": 10
+      },
+      "choice_brier": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 10
+      },
+      "score_mae": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 10
+      },
+      "mean_confidence_when_correct": 1.0,
+      "mean_confidence_when_wrong": null,
+      "latency": {
+        "p50_ms": 898.4097499960626,
+        "p95_ms": 1017.5263349970919,
+        "mean_ms": 889.2067099986889,
+        "n": 10
+      },
+      "cost_per_1k_usd": 0.52904
+    },
+    "gpt-6.2-sol": {
+      "n_tasks": 10,
+      "n_errors": 0,
+      "parse_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "choice_accuracy": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "noul_accuracy": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "score_accuracy": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "all_three_correct": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "noul_brier": {
+        "mean": 2.0200000000000037e-05,
+        "ci_low": 1.0000000000000018e-07,
+        "ci_high": 5.010000000000009e-05,
+        "n": 10
+      },
+      "choice_brier": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 10
+      },
+      "score_mae": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 10
+      },
+      "mean_confidence_when_correct": 1.0,
+      "mean_confidence_when_wrong": null,
+      "latency": {
+        "p50_ms": 2885.5916999964393,
+        "p95_ms": 4052.870600002278,
+        "mean_ms": 3015.939580000122,
+        "n": 10
+      },
+      "cost_per_1k_usd": 2.0398
+    },
+    "scaledown-classify": {
+      "n_tasks": 10,
+      "n_errors": 0,
+      "parse_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "choice_accuracy": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "noul_accuracy": {
+        "mean": 0.8,
+        "ci_low": 0.5,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "score_accuracy": {
+        "mean": 0.8,
+        "ci_low": 0.5,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "all_three_correct": {
+        "mean": 0.7,
+        "ci_low": 0.4,
+        "ci_high": 1.0,
+        "n": 10
+      },
+      "noul_brier": {
+        "mean": 0.1640228281574765,
+        "ci_low": 0.10863024218356832,
+        "ci_high": 0.22826891793369022,
+        "n": 10
+      },
+      "choice_brier": {
+        "mean": 0.03597512179944611,
+        "ci_low": 0.0009712008142912605,
+        "ci_high": 0.09814483174645178,
+        "n": 10
+      },
+      "score_mae": {
+        "mean": 0.25787861340594725,
+        "ci_low": 0.1091102972219978,
+        "ci_high": 0.4436801632964245,
+        "n": 10
+      },
+      "mean_confidence_when_correct": 0.9136235520118354,
+      "mean_confidence_when_wrong": null,
+      "latency": {
+        "p50_ms": 995.2946499979589,
+        "p95_ms": 1100.4783900032635,
+        "mean_ms": 1003.3846300008008,
+        "n": 10
+      },
+      "cost_per_1k_usd": 0.07037500000000001
+    }
+  },
+  "api_log": {
+    "claude-haiku-5-5": {
+      "requests": 55,
+      "attempts": 55,
+      "retries": 0,
+      "failed_requests": 0,
+      "skipped_requests": 0,
+      "error_statuses": {}
+    },
+    "gemini-3.5-flash-lite": {
+      "requests": 55,
+      "attempts": 80,
+      "retries": 25,
+      "failed_requests": 0,
+      "skipped_requests": 0,
+      "error_statuses": {
+        "429": 25
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 55,
+      "attempts": 55,
+      "retries": 0,
+      "failed_requests": 0,
+      "skipped_requests": 0,
+      "error_statuses": {}
+    },
+    "scaledown-compress": {
+      "requests": 15,
+      "attempts": 15,
+      "retries": 0,
+      "failed_requests": 0,
+      "skipped_requests": 0,
+      "error_statuses": {}
+    },
+    "scaledown-toolcall": {
+      "requests": 15,
+      "attempts": 15,
+      "retries": 0,
+      "failed_requests": 0,
+      "skipped_requests": 0,
+      "error_statuses": {}
+    },
+    "scaledown-classify": {
+      "requests": 10,
+      "attempts": 13,
+      "retries": 3,
+      "failed_requests": 0,
+      "skipped_requests": 0,
+      "error_statuses": {
+        "429": 3
+      }
+    }
+  }
+}
