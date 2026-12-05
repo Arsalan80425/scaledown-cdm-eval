@@ -303,7 +303,7 @@ def write_metrics_csv(summary: dict, path: Path) -> None:
         for system, d in summary[track].items():
             walk(track, system, "", d)
     with path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["track", "system", "metric", "value", "ci95_low", "ci95_high", "n"])
         w.writerows(rows)
 
@@ -387,7 +387,7 @@ def main() -> int:
             "latency_note": "client-side wall clock of the successful attempt, measured from one client machine",
         }
     summary = summarize(traces, meta)
-    (out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8", newline="\n")
     write_metrics_csv(summary, out / "metrics.csv")
     print(f"wrote {traces_path}, summary.json, metrics.csv")
     return 0
