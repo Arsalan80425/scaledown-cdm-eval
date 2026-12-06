@@ -166,7 +166,7 @@ The LLM baselines state their probabilities in text rather than computing them, 
 | GPT 6.2 Sol | 138 | 139 | 1 | 1 connection reset |
 | Claude Sonnet 5.5 | 138 | 138 | 0 | |
 | Claude Haiku 5.5 | 138 | 139 | 1 | 1 connection reset |
-| Gemini 3.5 Flash-Lite | 138 | 282 | 144 | 146 HTTP 429, 4 network errors |
+| Gemini 3.5 Flash-Lite | 138 | 290 | 152 | 148 HTTP 429, 4 URLError (free-tier key) |
 
 Six Flash-Lite requests (5 in Track 2, 1 in Track 1) still failed with HTTP 429 after 6 attempts each. They were re-issued once in a follow-up pass (`python run_eval.py --retry-failed`) and all succeeded. Their earlier failed attempts stay at the front of each record's attempt log, and the records carry `retried_in_followup_pass: true`. The Gemini key is on the free tier; cost is still computed at the paid list price so all systems are compared on the same basis.
 
