@@ -46,10 +46,10 @@ FRONTIER = "#9CA3AF"
 TEAL = "#0F766E"
 TEAL_SOFT = "#CFE8E5"
 CORAL = "#C2513A"
-RAW_FILL = "#E5E7EB"
-RAW_EDGE = "#9CA3AF"
+RAW_FILL = "#64748B"
+RAW_EDGE = "#475569"
 
-# Desaturated editorial model palette (teal remains focal hero accent)
+# Rich CVD-safe editorial palette (teal remains focal hero accent)
 COLORS = {
     "scaledown": TEAL,
     "gpt-6.2-sol": "#2D527C",
@@ -60,11 +60,11 @@ COLORS = {
 }
 SOFT_FILL = {
     "scaledown": TEAL,
-    "gpt-6.2-sol": "#E3EAF2",
-    "claude-sonnet-5-5": "#ECE8F0",
-    "claude-haiku-5-5": "#F6E5E1",
-    "gemini-3.8-flash": "#F6EEDB",
-    "gemini-3.5-flash-lite": "#F6EEDB",
+    "gpt-6.2-sol": "#476C94",
+    "claude-sonnet-5-5": "#826F91",
+    "claude-haiku-5-5": "#CE6B56",
+    "gemini-3.8-flash": "#C9982E",
+    "gemini-3.5-flash-lite": "#C9982E",
 }
 
 ORDER = [
