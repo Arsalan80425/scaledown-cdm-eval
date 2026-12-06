@@ -1,27 +1,34 @@
 {
   "meta": {
-    "run_started_utc": "2026-12-05T22:01:02.313470+00:00",
-    "wall_clock_s": 167.4,
+    "run_started_utc": "2026-12-06T05:52:23.138209+00:00",
+    "wall_clock_s": 452.5,
     "baselines": [
       "gpt-6.2-sol",
+      "claude-sonnet-5-5",
       "claude-haiku-5-5",
       "gemini-3.5-flash-lite"
     ],
     "scaledown_models": [
-      "compress (rate=auto)",
+      "compress (rate=auto and rate=0.6)",
       "toolcall",
       "classify"
     ],
+    "scaledown_price_usd_per_1m_tokens": 0.05,
+    "track1_max_output_tokens": 256,
     "n_tasks": {
-      "track1": 15,
-      "track2": 15,
-      "track3": 10
+      "track1": 28,
+      "track2": 30,
+      "track3": 24
     },
-    "workers": 4,
+    "workers": 6,
     "timeout_s": 180.0,
     "max_attempts": 6,
     "prices_usd_per_1m_tokens": {
       "gpt-6.2-sol": [
+        2.0,
+        10.0
+      ],
+      "claude-sonnet-5-5": [
         2.0,
         10.0
       ],
@@ -47,972 +54,1876 @@
       "seed": 0,
       "interval": "95% percentile"
     },
-    "latency_note": "client-side wall clock of the successful attempt, measured from one client machine"
+    "latency_note": "client-side wall clock of the successful attempt, measured from one client machine",
+    "followup_retry_pass": {
+      "requests_retried": 6,
+      "note": "requests that failed after all retries in the main run were re-issued once in a follow-up pass; earlier failed attempts stay in each record's attempt log"
+    }
   },
   "track1_compress": {
     "scaledown-compress": {
-      "n_tasks": 15,
-      "success_rate": {
-        "mean": 1.0,
-        "ci_low": 1.0,
-        "ci_high": 1.0,
-        "n": 15
-      },
-      "token_reduction_pct_scaledown_count": {
-        "mean": 53.18595356565674,
-        "ci_low": 32.52078374977823,
-        "ci_high": 73.54341087024625,
-        "n": 15
-      },
-      "needle_survival": {
-        "mean": 1.0,
-        "ci_low": 1.0,
-        "ci_high": 1.0,
-        "n": 15
-      },
-      "returned_unchanged": {
-        "log": {
-          "unchanged": 8,
-          "n": 8
+      "price_usd_per_1m_input_tokens": 0.05,
+      "billing_formula": "fee = input_tokens sent to /compress/raw/ * 0.05 / 1e6",
+      "rates": {
+        "auto": {
+          "n_tasks": 28,
+          "success_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 28
+          },
+          "token_reduction_pct_scaledown_count": {
+            "mean": 72.99769164549924,
+            "ci_low": 59.02523096722028,
+            "ci_high": 84.94360867658955,
+            "n": 28
+          },
+          "token_reduction_pct_scaledown_count_by_kind": {
+            "log": {
+              "mean": 32.997476729600045,
+              "ci_low": 16.93827388101201,
+              "ci_high": 56.95385216945574,
+              "n": 10
+            },
+            "doc": {
+              "mean": 95.22003326544326,
+              "ci_low": 94.09738174575041,
+              "ci_high": 96.23951721783266,
+              "n": 18
+            }
+          },
+          "needle_survival": {
+            "mean": 0.9285714285714286,
+            "ci_low": 0.8214285714285714,
+            "ci_high": 1.0,
+            "n": 28
+          },
+          "needle_survival_by_kind": {
+            "log": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n": 10
+            },
+            "doc": {
+              "mean": 0.8888888888888888,
+              "ci_low": 0.7222222222222222,
+              "ci_high": 1.0,
+              "n": 18
+            }
+          },
+          "returned_unchanged": {
+            "log": {
+              "unchanged": 8,
+              "n": 10
+            },
+            "doc": {
+              "unchanged": 0,
+              "n": 18
+            }
+          },
+          "billed_equals_original_tokens": 28,
+          "latency": {
+            "p50_ms": 1471.6303000000153,
+            "p95_ms": 2894.802304999984,
+            "mean_ms": 1728.8696428571973,
+            "n": 28
+          },
+          "mean_original_tokens": 4484.071428571428,
+          "mean_compressed_tokens": 1509.5357142857142,
+          "fee_per_1k_requests_usd": 0.22420357142857145
         },
-        "doc": {
-          "unchanged": 0,
-          "n": 7
+        "0.6": {
+          "n_tasks": 28,
+          "success_rate": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 28
+          },
+          "token_reduction_pct_scaledown_count": {
+            "mean": 47.86452861197802,
+            "ci_low": 40.16837598076931,
+            "ci_high": 54.888917093567656,
+            "n": 28
+          },
+          "token_reduction_pct_scaledown_count_by_kind": {
+            "log": {
+              "mean": 23.568409767865905,
+              "ci_low": 16.93827388101201,
+              "ci_high": 33.44639063204533,
+              "n": 10
+            },
+            "doc": {
+              "mean": 61.36237241426252,
+              "ci_low": 60.068555174755204,
+              "ci_high": 62.59389602492845,
+              "n": 18
+            }
+          },
+          "needle_survival": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 28
+          },
+          "needle_survival_by_kind": {
+            "log": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n": 10
+            },
+            "doc": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n": 18
+            }
+          },
+          "returned_unchanged": {
+            "log": {
+              "unchanged": 8,
+              "n": 10
+            },
+            "doc": {
+              "unchanged": 0,
+              "n": 18
+            }
+          },
+          "billed_equals_original_tokens": 28,
+          "latency": {
+            "p50_ms": 1322.6012500001616,
+            "p95_ms": 2465.2043349999753,
+            "mean_ms": 1590.5352928571124,
+            "n": 28
+          },
+          "mean_original_tokens": 4484.071428571428,
+          "mean_compressed_tokens": 2500.785714285714,
+          "fee_per_1k_requests_usd": 0.22420357142857145
         }
-      },
-      "token_reduction_pct_scaledown_count_by_kind": {
-        "log": {
-          "mean": 16.903068683961223,
-          "ci_low": 16.873961271618715,
-          "ci_high": 16.938036105232822,
-          "n": 8
-        },
-        "doc": {
-          "mean": 94.65210771616592,
-          "ci_low": 92.78371770979786,
-          "ci_high": 96.2176544589678,
-          "n": 7
-        }
-      },
-      "latency": {
-        "p50_ms": 1193.4798000002047,
-        "p95_ms": 3573.4919800022894,
-        "mean_ms": 1710.41791333458,
-        "n": 15
-      },
-      "mean_original_tokens": 4819.8,
-      "mean_compressed_tokens": 3178.6
+      }
     },
     "claude-haiku-5-5": {
-      "n_tasks": 15,
-      "n_paired_ok": 15,
+      "n_tasks": 28,
+      "accuracy_raw": {
+        "mean": 0.9642857142857143,
+        "ci_low": 0.8928571428571429,
+        "ci_high": 1.0,
+        "n": 28
+      },
+      "accuracy_raw_by_kind": {
+        "log": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 10
+        },
+        "doc": {
+          "mean": 0.9444444444444444,
+          "ci_low": 0.8333333333333334,
+          "ci_high": 1.0,
+          "n": 18
+        }
+      },
+      "mean_input_tokens_raw": 6008.642857142857,
+      "latency_raw": {
+        "p50_ms": 1893.1492499998512,
+        "p95_ms": 2626.4264700000012,
+        "mean_ms": 2335.6002107142976,
+        "n": 28
+      },
+      "cost_per_1k_raw_usd": 0.6474535714285714,
+      "rates": {
+        "auto": {
+          "n_paired_ok": 28,
+          "accuracy_compressed": {
+            "mean": 0.6785714285714286,
+            "ci_low": 0.5,
+            "ci_high": 0.8571428571428571,
+            "n": 28
+          },
+          "retention_ratio": {
+            "mean": 0.7037037037037037,
+            "ci_low": 0.5357142857142857,
+            "ci_high": 0.8571428571428571,
+            "n": 28
+          },
+          "mean_input_tokens_compressed": 2289.25,
+          "latency_compressed_downstream": {
+            "p50_ms": 1639.332000000195,
+            "p95_ms": 2348.1397550001248,
+            "mean_ms": 1726.9416142857738,
+            "n": 28
+          },
+          "latency_compress_plus_downstream": {
+            "p50_ms": 3343.403449999869,
+            "p95_ms": 5194.448149999878,
+            "mean_ms": 3455.811257142971,
+            "n": 28
+          },
+          "economics": {
+            "n": 28,
+            "cost_per_1k_raw_usd": 0.6474535714285715,
+            "cost_per_1k_downstream_only_usd": 0.2718714285714286,
+            "compress_fee_per_1k_usd": 0.22420357142857145,
+            "cost_per_1k_net_usd": 0.496075,
+            "net_savings_pct": 23.380606441719486,
+            "breakeven_compress_price_per_1m_input_tokens_usd": 0.08375917931726588,
+            "downstream_token_reduction_pct": {
+              "mean": 61.900714447046525,
+              "ci_low": 44.52180629977164,
+              "ci_high": 77.72429040819173,
+              "n": 28
+            }
+          },
+          "by_context_kind": {
+            "log": {
+              "accuracy_raw": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "accuracy_compressed": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "economics": {
+                "n": 10,
+                "cost_per_1k_raw_usd": 0.7128099999999999,
+                "cost_per_1k_downstream_only_usd": 0.60732,
+                "compress_fee_per_1k_usd": 0.27127,
+                "cost_per_1k_net_usd": 0.87859,
+                "net_savings_pct": -23.257249477420338,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 0.01944372765141741,
+                "downstream_token_reduction_pct": {
+                  "mean": 14.75581325841353,
+                  "ci_low": 0.0,
+                  "ci_high": 40.151959374438164,
+                  "n": 10
+                }
+              }
+            },
+            "doc": {
+              "accuracy_raw": {
+                "mean": 0.9444444444444444,
+                "ci_low": 0.8333333333333334,
+                "ci_high": 1.0,
+                "n": 18
+              },
+              "accuracy_compressed": {
+                "mean": 0.5,
+                "ci_low": 0.2777777777777778,
+                "ci_high": 0.7222222222222222,
+                "n": 18
+              },
+              "economics": {
+                "n": 18,
+                "cost_per_1k_raw_usd": 0.6111444444444445,
+                "cost_per_1k_downstream_only_usd": 0.08551111111111112,
+                "compress_fee_per_1k_usd": 0.19805555555555557,
+                "cost_per_1k_net_usd": 0.2835666666666667,
+                "net_savings_pct": 53.60071268839881,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 0.13269845722300144,
+                "downstream_token_reduction_pct": {
+                  "mean": 93.03535124252413,
+                  "ci_low": 91.80565241888968,
+                  "ci_high": 94.17438443295933,
+                  "n": 18
+                }
+              }
+            }
+          }
+        },
+        "0.6": {
+          "n_paired_ok": 28,
+          "accuracy_compressed": {
+            "mean": 0.9642857142857143,
+            "ci_low": 0.8928571428571429,
+            "ci_high": 1.0,
+            "n": 28
+          },
+          "retention_ratio": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 28
+          },
+          "mean_input_tokens_compressed": 3930.9285714285716,
+          "latency_compressed_downstream": {
+            "p50_ms": 1754.5199500000308,
+            "p95_ms": 2525.517330000093,
+            "mean_ms": 2054.75783928575,
+            "n": 28
+          },
+          "latency_compress_plus_downstream": {
+            "p50_ms": 3116.6290999999546,
+            "p95_ms": 4629.534620000027,
+            "mean_ms": 3645.2931321428614,
+            "n": 28
+          },
+          "economics": {
+            "n": 28,
+            "cost_per_1k_raw_usd": 0.6474535714285715,
+            "cost_per_1k_downstream_only_usd": 0.43503928571428574,
+            "compress_fee_per_1k_usd": 0.22420357142857145,
+            "cost_per_1k_net_usd": 0.6592428571428571,
+            "net_savings_pct": -1.8208696707430638,
+            "breakeven_compress_price_per_1m_input_tokens_usd": 0.04737085238224191,
+            "downstream_token_reduction_pct": {
+              "mean": 34.57876154586845,
+              "ci_low": 24.92073947505916,
+              "ci_high": 44.16632285264015,
+              "n": 28
+            }
+          },
+          "by_context_kind": {
+            "log": {
+              "accuracy_raw": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "accuracy_compressed": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "economics": {
+                "n": 10,
+                "cost_per_1k_raw_usd": 0.7128099999999999,
+                "cost_per_1k_downstream_only_usd": 0.66015,
+                "compress_fee_per_1k_usd": 0.27127,
+                "cost_per_1k_net_usd": 0.9314200000000001,
+                "net_savings_pct": -30.668761661592868,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 0.009706196778117732,
+                "downstream_token_reduction_pct": {
+                  "mean": 6.225715822822641,
+                  "ci_low": 0.0,
+                  "ci_high": 16.950403035426966,
+                  "n": 10
+                }
+              }
+            },
+            "doc": {
+              "accuracy_raw": {
+                "mean": 0.9444444444444444,
+                "ci_low": 0.8333333333333334,
+                "ci_high": 1.0,
+                "n": 18
+              },
+              "accuracy_compressed": {
+                "mean": 0.9444444444444444,
+                "ci_low": 0.8333333333333334,
+                "ci_high": 1.0,
+                "n": 18
+              },
+              "economics": {
+                "n": 18,
+                "cost_per_1k_raw_usd": 0.6111444444444445,
+                "cost_per_1k_downstream_only_usd": 0.3099777777777778,
+                "compress_fee_per_1k_usd": 0.19805555555555557,
+                "cost_per_1k_net_usd": 0.5080333333333333,
+                "net_savings_pct": 16.871806992345874,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 0.07603085553997195,
+                "downstream_token_reduction_pct": {
+                  "mean": 53.30319957365336,
+                  "ci_low": 51.81465740550667,
+                  "ci_high": 54.724619399905386,
+                  "n": 18
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "claude-sonnet-5-5": {
+      "n_tasks": 28,
       "accuracy_raw": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 15
+        "n": 28
       },
-      "accuracy_compressed": {
-        "mean": 1.0,
-        "ci_low": 1.0,
-        "ci_high": 1.0,
-        "n": 15
-      },
-      "retention_ratio": {
-        "mean": 1.0,
-        "ci_low": 1.0,
-        "ci_high": 1.0,
-        "n": 15
-      },
-      "downstream_token_reduction_pct": {
-        "mean": 23.01579472340053,
-        "ci_low": 8.084840731947928,
-        "ci_high": 46.721668116360206,
-        "n": 15
-      },
-      "mean_input_tokens_raw": 6082.2,
-      "mean_input_tokens_compressed": 4682.333333333333,
-      "latency_raw": {
-        "p50_ms": 1931.9403000044986,
-        "p95_ms": 2605.678099999932,
-        "mean_ms": 1992.4383466670406,
-        "n": 15
-      },
-      "latency_compressed_downstream": {
-        "p50_ms": 1847.4066000053426,
-        "p95_ms": 2276.081340003293,
-        "mean_ms": 1830.2618466681452,
-        "n": 15
-      },
-      "latency_compress_plus_downstream": {
-        "p50_ms": 2945.3055999983917,
-        "p95_ms": 5514.685720004489,
-        "mean_ms": 3540.6797600027253,
-        "n": 15
-      },
-      "cost_per_1k_raw_usd": 0.6392866666666668,
-      "cost_per_1k_compressed_downstream_only_usd": 0.49413333333333337,
-      "breakeven_compress_price_per_1m_input_tokens_usd": 0.030116049075341995,
-      "by_context_kind": {
+      "accuracy_raw_by_kind": {
         "log": {
-          "n": 8,
-          "accuracy_raw": {
-            "mean": 1.0,
-            "ci_low": 1.0,
-            "ci_high": 1.0,
-            "n": 8
-          },
-          "accuracy_compressed": {
-            "mean": 1.0,
-            "ci_low": 1.0,
-            "ci_high": 1.0,
-            "n": 8
-          },
-          "downstream_token_reduction_pct": {
-            "mean": 0.0,
-            "ci_low": 0.0,
-            "ci_high": 0.0,
-            "n": 8
-          },
-          "cost_per_1k_raw_usd": 0.897625,
-          "cost_per_1k_compressed_downstream_only_usd": 0.8931250000000001
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 10
         },
         "doc": {
-          "n": 7,
-          "accuracy_raw": {
-            "mean": 1.0,
-            "ci_low": 1.0,
-            "ci_high": 1.0,
-            "n": 7
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 18
+        }
+      },
+      "mean_input_tokens_raw": 6008.642857142857,
+      "latency_raw": {
+        "p50_ms": 1662.658649999912,
+        "p95_ms": 3210.2578650001524,
+        "mean_ms": 1909.9308499999909,
+        "n": 28
+      },
+      "cost_per_1k_raw_usd": 12.29192857142857,
+      "rates": {
+        "auto": {
+          "n_paired_ok": 28,
+          "accuracy_compressed": {
+            "mean": 0.7142857142857143,
+            "ci_low": 0.5357142857142857,
+            "ci_high": 0.8571428571428571,
+            "n": 28
           },
+          "retention_ratio": {
+            "mean": 0.7142857142857143,
+            "ci_low": 0.5357142857142857,
+            "ci_high": 0.8571428571428571,
+            "n": 28
+          },
+          "mean_input_tokens_compressed": 2289.25,
+          "latency_compressed_downstream": {
+            "p50_ms": 1659.2564499999298,
+            "p95_ms": 3447.721299999898,
+            "mean_ms": 1848.8375071428402,
+            "n": 28
+          },
+          "latency_compress_plus_downstream": {
+            "p50_ms": 3359.5960999998624,
+            "p95_ms": 6014.188570000169,
+            "mean_ms": 3577.7071500000375,
+            "n": 28
+          },
+          "economics": {
+            "n": 28,
+            "cost_per_1k_raw_usd": 12.29192857142857,
+            "cost_per_1k_downstream_only_usd": 5.0285,
+            "compress_fee_per_1k_usd": 0.22420357142857145,
+            "cost_per_1k_net_usd": 5.2527035714285715,
+            "net_savings_pct": 57.26705096840552,
+            "breakeven_compress_price_per_1m_input_tokens_usd": 1.619828918234385,
+            "downstream_token_reduction_pct": {
+              "mean": 61.900714447046525,
+              "ci_low": 44.52180629977164,
+              "ci_high": 77.72429040819173,
+              "n": 28
+            }
+          },
+          "by_context_kind": {
+            "log": {
+              "accuracy_raw": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "accuracy_compressed": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "economics": {
+                "n": 10,
+                "cost_per_1k_raw_usd": 13.589200000000002,
+                "cost_per_1k_downstream_only_usd": 11.6144,
+                "compress_fee_per_1k_usd": 0.27127,
+                "cost_per_1k_net_usd": 11.88567,
+                "net_savings_pct": 12.535910870397093,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 0.36399159508976325,
+                "downstream_token_reduction_pct": {
+                  "mean": 14.75581325841353,
+                  "ci_low": 0.0,
+                  "ci_high": 40.151959374438164,
+                  "n": 10
+                }
+              }
+            },
+            "doc": {
+              "accuracy_raw": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 18
+              },
+              "accuracy_compressed": {
+                "mean": 0.5555555555555556,
+                "ci_low": 0.3333333333333333,
+                "ci_high": 0.7777777777777778,
+                "n": 18
+              },
+              "economics": {
+                "n": 18,
+                "cost_per_1k_raw_usd": 11.571222222222222,
+                "cost_per_1k_downstream_only_usd": 1.3696666666666666,
+                "compress_fee_per_1k_usd": 0.19805555555555557,
+                "cost_per_1k_net_usd": 1.5677222222222222,
+                "net_savings_pct": 86.451541659865,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 2.5754277699859744,
+                "downstream_token_reduction_pct": {
+                  "mean": 93.03535124252413,
+                  "ci_low": 91.80565241888968,
+                  "ci_high": 94.17438443295933,
+                  "n": 18
+                }
+              }
+            }
+          }
+        },
+        "0.6": {
+          "n_paired_ok": 28,
           "accuracy_compressed": {
             "mean": 1.0,
             "ci_low": 1.0,
             "ci_high": 1.0,
-            "n": 7
+            "n": 28
           },
-          "downstream_token_reduction_pct": {
-            "mean": 91.48259486777329,
-            "ci_low": 89.69508998776865,
-            "ci_high": 93.16369454739817,
-            "n": 7
+          "retention_ratio": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 28
           },
-          "cost_per_1k_raw_usd": 0.3440428571428572,
-          "cost_per_1k_compressed_downstream_only_usd": 0.03814285714285714
+          "mean_input_tokens_compressed": 3930.9285714285716,
+          "latency_compressed_downstream": {
+            "p50_ms": 1639.9943000001258,
+            "p95_ms": 3549.421429999869,
+            "mean_ms": 2158.7003464285804,
+            "n": 28
+          },
+          "latency_compress_plus_downstream": {
+            "p50_ms": 3358.745400000089,
+            "p95_ms": 5392.7300799999775,
+            "mean_ms": 3749.235639285693,
+            "n": 28
+          },
+          "economics": {
+            "n": 28,
+            "cost_per_1k_raw_usd": 12.29192857142857,
+            "cost_per_1k_downstream_only_usd": 8.132571428571428,
+            "compress_fee_per_1k_usd": 0.22420357142857145,
+            "cost_per_1k_net_usd": 8.356775,
+            "net_savings_pct": 32.01412657551123,
+            "breakeven_compress_price_per_1m_input_tokens_usd": 0.9275849435302737,
+            "downstream_token_reduction_pct": {
+              "mean": 34.57876154586845,
+              "ci_low": 24.92073947505916,
+              "ci_high": 44.16632285264015,
+              "n": 28
+            }
+          },
+          "by_context_kind": {
+            "log": {
+              "accuracy_raw": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "accuracy_compressed": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "economics": {
+                "n": 10,
+                "cost_per_1k_raw_usd": 13.589200000000002,
+                "cost_per_1k_downstream_only_usd": 12.76,
+                "compress_fee_per_1k_usd": 0.27127,
+                "cost_per_1k_net_usd": 13.031270000000001,
+                "net_savings_pct": 4.105686868984204,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 0.15283665720499912,
+                "downstream_token_reduction_pct": {
+                  "mean": 6.225715822822641,
+                  "ci_low": 0.0,
+                  "ci_high": 16.950403035426966,
+                  "n": 10
+                }
+              }
+            },
+            "doc": {
+              "accuracy_raw": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 18
+              },
+              "accuracy_compressed": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 18
+              },
+              "economics": {
+                "n": 18,
+                "cost_per_1k_raw_usd": 11.571222222222222,
+                "cost_per_1k_downstream_only_usd": 5.561777777777778,
+                "compress_fee_per_1k_usd": 0.19805555555555557,
+                "cost_per_1k_net_usd": 5.759833333333334,
+                "net_savings_pct": 50.22277489173332,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 1.51711079943899,
+                "downstream_token_reduction_pct": {
+                  "mean": 53.30319957365336,
+                  "ci_low": 51.81465740550667,
+                  "ci_high": 54.724619399905386,
+                  "n": 18
+                }
+              }
+            }
+          }
         }
       }
     },
     "gemini-3.5-flash-lite": {
-      "n_tasks": 15,
-      "n_paired_ok": 15,
+      "n_tasks": 28,
       "accuracy_raw": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 15
+        "n": 28
       },
-      "accuracy_compressed": {
-        "mean": 1.0,
-        "ci_low": 1.0,
-        "ci_high": 1.0,
-        "n": 15
-      },
-      "retention_ratio": {
-        "mean": 1.0,
-        "ci_low": 1.0,
-        "ci_high": 1.0,
-        "n": 15
-      },
-      "downstream_token_reduction_pct": {
-        "mean": 16.59982671122664,
-        "ci_low": 5.548157082464189,
-        "ci_high": 37.22766021762908,
-        "n": 15
-      },
-      "mean_input_tokens_raw": 5386.0,
-      "mean_input_tokens_compressed": 4491.933333333333,
-      "latency_raw": {
-        "p50_ms": 1039.8561999973026,
-        "p95_ms": 1349.998450001294,
-        "mean_ms": 1041.9416733343194,
-        "n": 15
-      },
-      "latency_compressed_downstream": {
-        "p50_ms": 797.8178000048501,
-        "p95_ms": 1224.826829999074,
-        "mean_ms": 825.848873333598,
-        "n": 15
-      },
-      "latency_compress_plus_downstream": {
-        "p50_ms": 1941.9535999986692,
-        "p95_ms": 4636.437899999872,
-        "mean_ms": 2536.266786668178,
-        "n": 15
-      },
-      "cost_per_1k_raw_usd": 1.6508,
-      "cost_per_1k_compressed_downstream_only_usd": 1.3832466666666665,
-      "breakeven_compress_price_per_1m_input_tokens_usd": 0.05551129369130117,
-      "by_context_kind": {
+      "accuracy_raw_by_kind": {
         "log": {
-          "n": 8,
-          "accuracy_raw": {
-            "mean": 1.0,
-            "ci_low": 1.0,
-            "ci_high": 1.0,
-            "n": 8
-          },
-          "accuracy_compressed": {
-            "mean": 1.0,
-            "ci_low": 1.0,
-            "ci_high": 1.0,
-            "n": 8
-          },
-          "downstream_token_reduction_pct": {
-            "mean": 0.0,
-            "ci_low": 0.0,
-            "ci_high": 0.0,
-            "n": 8
-          },
-          "cost_per_1k_raw_usd": 2.5154749999999995,
-          "cost_per_1k_compressed_downstream_only_usd": 2.5185999999999997
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 10
         },
         "doc": {
-          "n": 7,
-          "accuracy_raw": {
-            "mean": 1.0,
-            "ci_low": 1.0,
-            "ci_high": 1.0,
-            "n": 7
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 18
+        }
+      },
+      "mean_input_tokens_raw": 4572.321428571428,
+      "latency_raw": {
+        "p50_ms": 814.4290999998702,
+        "p95_ms": 1427.5865450000538,
+        "mean_ms": 890.183789285678,
+        "n": 28
+      },
+      "cost_per_1k_raw_usd": 1.4007142857142858,
+      "rates": {
+        "auto": {
+          "n_paired_ok": 28,
+          "accuracy_compressed": {
+            "mean": 0.7142857142857143,
+            "ci_low": 0.5357142857142857,
+            "ci_high": 0.8571428571428571,
+            "n": 28
           },
+          "retention_ratio": {
+            "mean": 0.7142857142857143,
+            "ci_low": 0.5357142857142857,
+            "ci_high": 0.8571428571428571,
+            "n": 28
+          },
+          "mean_input_tokens_compressed": 2131.5714285714284,
+          "latency_compressed_downstream": {
+            "p50_ms": 562.9175500000656,
+            "p95_ms": 934.2774400003235,
+            "mean_ms": 643.481228571464,
+            "n": 28
+          },
+          "latency_compress_plus_downstream": {
+            "p50_ms": 2155.2417000002606,
+            "p95_ms": 3704.8238799998658,
+            "mean_ms": 2372.3508714286613,
+            "n": 28
+          },
+          "economics": {
+            "n": 28,
+            "cost_per_1k_raw_usd": 1.4007142857142856,
+            "cost_per_1k_downstream_only_usd": 0.6656321428571428,
+            "compress_fee_per_1k_usd": 0.22420357142857145,
+            "cost_per_1k_net_usd": 0.8898357142857144,
+            "net_savings_pct": 36.47271800101988,
+            "breakeven_compress_price_per_1m_input_tokens_usd": 0.16393185402297017,
+            "downstream_token_reduction_pct": {
+              "mean": 53.380980277289595,
+              "ci_low": 35.65745030111289,
+              "ci_high": 71.8357208154283,
+              "n": 28
+            }
+          },
+          "by_context_kind": {
+            "log": {
+              "accuracy_raw": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "accuracy_compressed": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "economics": {
+                "n": 10,
+                "cost_per_1k_raw_usd": 1.9124299999999999,
+                "cost_per_1k_downstream_only_usd": 1.6851099999999999,
+                "compress_fee_per_1k_usd": 0.27127,
+                "cost_per_1k_net_usd": 1.95638,
+                "net_savings_pct": -2.2981233300042536,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 0.041899214804438374,
+                "downstream_token_reduction_pct": {
+                  "mean": 12.104396219475145,
+                  "ci_low": 0.0,
+                  "ci_high": 35.01505732349949,
+                  "n": 10
+                }
+              }
+            },
+            "doc": {
+              "accuracy_raw": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 18
+              },
+              "accuracy_compressed": {
+                "mean": 0.5555555555555556,
+                "ci_low": 0.3333333333333333,
+                "ci_high": 0.7777777777777778,
+                "n": 18
+              },
+              "economics": {
+                "n": 18,
+                "cost_per_1k_raw_usd": 1.1164277777777778,
+                "cost_per_1k_downstream_only_usd": 0.09925555555555556,
+                "compress_fee_per_1k_usd": 0.19805555555555557,
+                "cost_per_1k_net_usd": 0.29731111111111114,
+                "net_savings_pct": 73.36942729041536,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 0.25678962131837313,
+                "downstream_token_reduction_pct": {
+                  "mean": 92.79017925306134,
+                  "ci_low": 91.52950690779348,
+                  "ci_high": 93.94582718703303,
+                  "n": 18
+                }
+              }
+            }
+          }
+        },
+        "0.6": {
+          "n_paired_ok": 28,
           "accuracy_compressed": {
             "mean": 1.0,
             "ci_low": 1.0,
             "ci_high": 1.0,
-            "n": 7
+            "n": 28
           },
-          "downstream_token_reduction_pct": {
-            "mean": 90.95903418339664,
-            "ci_low": 88.84708285172498,
-            "ci_high": 92.74337498283674,
-            "n": 7
+          "retention_ratio": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 28
           },
-          "cost_per_1k_raw_usd": 0.6626,
-          "cost_per_1k_compressed_downstream_only_usd": 0.0857
+          "mean_input_tokens_compressed": 3212.8928571428573,
+          "latency_compressed_downstream": {
+            "p50_ms": 782.9106000001502,
+            "p95_ms": 1057.0148949999063,
+            "mean_ms": 789.5395071428441,
+            "n": 28
+          },
+          "latency_compress_plus_downstream": {
+            "p50_ms": 2140.2759000004608,
+            "p95_ms": 3266.3642400000294,
+            "mean_ms": 2380.074799999956,
+            "n": 28
+          },
+          "economics": {
+            "n": 28,
+            "cost_per_1k_raw_usd": 1.4007142857142856,
+            "cost_per_1k_downstream_only_usd": 0.992617857142857,
+            "compress_fee_per_1k_usd": 0.22420357142857145,
+            "cost_per_1k_net_usd": 1.2168214285714285,
+            "net_savings_pct": 13.128505864354922,
+            "breakeven_compress_price_per_1m_input_tokens_usd": 0.09101024260477565,
+            "downstream_token_reduction_pct": {
+              "mean": 29.73169302870533,
+              "ci_low": 19.926471949014115,
+              "ci_high": 40.87443289921377,
+              "n": 28
+            }
+          },
+          "by_context_kind": {
+            "log": {
+              "accuracy_raw": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "accuracy_compressed": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "economics": {
+                "n": 10,
+                "cost_per_1k_raw_usd": 1.9124299999999999,
+                "cost_per_1k_downstream_only_usd": 1.8175599999999998,
+                "compress_fee_per_1k_usd": 0.27127,
+                "cost_per_1k_net_usd": 2.0888299999999997,
+                "net_savings_pct": -9.223867017354891,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 0.01748626829358198,
+                "downstream_token_reduction_pct": {
+                  "mean": 5.043898226479671,
+                  "ci_low": 0.0,
+                  "ci_high": 14.485074460813319,
+                  "n": 10
+                }
+              }
+            },
+            "doc": {
+              "accuracy_raw": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 18
+              },
+              "accuracy_compressed": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 18
+              },
+              "economics": {
+                "n": 18,
+                "cost_per_1k_raw_usd": 1.1164277777777778,
+                "cost_per_1k_downstream_only_usd": 0.5343166666666667,
+                "compress_fee_per_1k_usd": 0.19805555555555557,
+                "cost_per_1k_net_usd": 0.7323722222222222,
+                "net_savings_pct": 34.400394114163724,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 0.14695652173913046,
+                "downstream_token_reduction_pct": {
+                  "mean": 53.302592603902646,
+                  "ci_low": 51.721615451417044,
+                  "ci_high": 54.782163691099804,
+                  "n": 18
+                }
+              }
+            }
+          }
         }
       }
     },
     "gpt-6.2-sol": {
-      "n_tasks": 15,
-      "n_paired_ok": 15,
+      "n_tasks": 28,
       "accuracy_raw": {
-        "mean": 1.0,
-        "ci_low": 1.0,
+        "mean": 0.9285714285714286,
+        "ci_low": 0.8214285714285714,
         "ci_high": 1.0,
-        "n": 15
+        "n": 28
       },
-      "accuracy_compressed": {
-        "mean": 0.9333333333333333,
-        "ci_low": 0.8,
-        "ci_high": 1.0,
-        "n": 15
-      },
-      "retention_ratio": {
-        "mean": 0.9333333333333333,
-        "ci_low": 0.8,
-        "ci_high": 1.0,
-        "n": 15
-      },
-      "downstream_token_reduction_pct": {
-        "mean": 20.2055694207277,
-        "ci_low": 6.9571951293889605,
-        "ci_high": 42.67928138565086,
-        "n": 15
-      },
-      "mean_input_tokens_raw": 4060.266666666667,
-      "mean_input_tokens_compressed": 3239.866666666667,
-      "latency_raw": {
-        "p50_ms": 2524.906099999498,
-        "p95_ms": 3641.7197800037684,
-        "mean_ms": 2648.359206667616,
-        "n": 15
-      },
-      "latency_compressed_downstream": {
-        "p50_ms": 2445.516600004339,
-        "p95_ms": 3712.4917199987954,
-        "mean_ms": 2734.8057466675527,
-        "n": 15
-      },
-      "latency_compress_plus_downstream": {
-        "p50_ms": 4047.842399995716,
-        "p95_ms": 6540.033999997102,
-        "mean_ms": 4445.223660002132,
-        "n": 15
-      },
-      "cost_per_1k_raw_usd": 8.257866666666667,
-      "cost_per_1k_compressed_downstream_only_usd": 6.615733333333334,
-      "breakeven_compress_price_per_1m_input_tokens_usd": 0.340705700098206,
-      "by_context_kind": {
+      "accuracy_raw_by_kind": {
         "log": {
-          "n": 8,
-          "accuracy_raw": {
-            "mean": 1.0,
-            "ci_low": 1.0,
-            "ci_high": 1.0,
-            "n": 8
-          },
-          "accuracy_compressed": {
-            "mean": 0.875,
-            "ci_low": 0.625,
-            "ci_high": 1.0,
-            "n": 8
-          },
-          "downstream_token_reduction_pct": {
-            "mean": 0.0,
-            "ci_low": 0.0,
-            "ci_high": 0.0,
-            "n": 8
-          },
-          "cost_per_1k_raw_usd": 11.98175,
-          "cost_per_1k_compressed_downstream_only_usd": 11.97925
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 10
         },
         "doc": {
-          "n": 7,
-          "accuracy_raw": {
-            "mean": 1.0,
-            "ci_low": 1.0,
-            "ci_high": 1.0,
-            "n": 7
-          },
+          "mean": 0.8888888888888888,
+          "ci_low": 0.7222222222222222,
+          "ci_high": 1.0,
+          "n": 18
+        }
+      },
+      "mean_input_tokens_raw": 3780.3214285714284,
+      "latency_raw": {
+        "p50_ms": 2220.6701999998586,
+        "p95_ms": 8951.236065000008,
+        "mean_ms": 3075.6483857142844,
+        "n": 28
+      },
+      "cost_per_1k_raw_usd": 7.686357142857142,
+      "rates": {
+        "auto": {
+          "n_paired_ok": 28,
           "accuracy_compressed": {
-            "mean": 1.0,
-            "ci_low": 1.0,
+            "mean": 0.7142857142857143,
+            "ci_low": 0.5357142857142857,
+            "ci_high": 0.8571428571428571,
+            "n": 28
+          },
+          "retention_ratio": {
+            "mean": 0.7692307692307693,
+            "ci_low": 0.5909090909090909,
+            "ci_high": 0.9583333333333334,
+            "n": 28
+          },
+          "mean_input_tokens_compressed": 1570.392857142857,
+          "latency_compressed_downstream": {
+            "p50_ms": 2080.602049999925,
+            "p95_ms": 2311.644404999879,
+            "mean_ms": 2061.211178571398,
+            "n": 28
+          },
+          "latency_compress_plus_downstream": {
+            "p50_ms": 3626.595800000132,
+            "p95_ms": 4839.391994999777,
+            "mean_ms": 3790.0808214285958,
+            "n": 28
+          },
+          "economics": {
+            "n": 28,
+            "cost_per_1k_raw_usd": 7.686357142857142,
+            "cost_per_1k_downstream_only_usd": 3.263285714285715,
+            "compress_fee_per_1k_usd": 0.22420357142857145,
+            "cost_per_1k_net_usd": 3.487489285714286,
+            "net_savings_pct": 54.627540447360346,
+            "breakeven_compress_price_per_1m_input_tokens_usd": 0.9863962916354714,
+            "downstream_token_reduction_pct": {
+              "mean": 58.45874783890259,
+              "ci_low": 40.907788083269594,
+              "ci_high": 75.31105934716089,
+              "n": 28
+            }
+          },
+          "by_context_kind": {
+            "log": {
+              "accuracy_raw": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "accuracy_compressed": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "economics": {
+                "n": 10,
+                "cost_per_1k_raw_usd": 9.279399999999999,
+                "cost_per_1k_downstream_only_usd": 8.0412,
+                "compress_fee_per_1k_usd": 0.27127,
+                "cost_per_1k_net_usd": 8.31247,
+                "net_savings_pct": 10.42017802875187,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 0.22822280384856425,
+                "downstream_token_reduction_pct": {
+                  "mean": 13.53938491194252,
+                  "ci_low": 0.0,
+                  "ci_high": 37.81114403283551,
+                  "n": 10
+                }
+              }
+            },
+            "doc": {
+              "accuracy_raw": {
+                "mean": 0.8888888888888888,
+                "ci_low": 0.7222222222222222,
+                "ci_high": 1.0,
+                "n": 18
+              },
+              "accuracy_compressed": {
+                "mean": 0.5555555555555556,
+                "ci_low": 0.3333333333333333,
+                "ci_high": 0.7777777777777778,
+                "n": 18
+              },
+              "economics": {
+                "n": 18,
+                "cost_per_1k_raw_usd": 6.801333333333334,
+                "cost_per_1k_downstream_only_usd": 0.6088888888888888,
+                "compress_fee_per_1k_usd": 0.19805555555555557,
+                "cost_per_1k_net_usd": 0.8069444444444445,
+                "net_savings_pct": 88.13549630791348,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 1.563309957924264,
+                "downstream_token_reduction_pct": {
+                  "mean": 92.52454441251226,
+                  "ci_low": 91.22193371834791,
+                  "ci_high": 93.71269559170632,
+                  "n": 18
+                }
+              }
+            }
+          }
+        },
+        "0.6": {
+          "n_paired_ok": 28,
+          "accuracy_compressed": {
+            "mean": 0.9642857142857143,
+            "ci_low": 0.8928571428571429,
             "ci_high": 1.0,
-            "n": 7
+            "n": 28
           },
-          "downstream_token_reduction_pct": {
-            "mean": 90.5385520894644,
-            "ci_low": 88.3703537506544,
-            "ci_high": 92.33671129521414,
-            "n": 7
+          "retention_ratio": {
+            "mean": 1.0384615384615385,
+            "ci_low": 1.0,
+            "ci_high": 1.1304347826086956,
+            "n": 28
           },
-          "cost_per_1k_raw_usd": 4.002000000000001,
-          "cost_per_1k_compressed_downstream_only_usd": 0.486
+          "mean_input_tokens_compressed": 2561.6428571428573,
+          "latency_compressed_downstream": {
+            "p50_ms": 2131.1643500000628,
+            "p95_ms": 6178.972804999875,
+            "mean_ms": 3027.946657142836,
+            "n": 28
+          },
+          "latency_compress_plus_downstream": {
+            "p50_ms": 4074.804700000186,
+            "p95_ms": 8539.875824999966,
+            "mean_ms": 4618.4819499999485,
+            "n": 28
+          },
+          "economics": {
+            "n": 28,
+            "cost_per_1k_raw_usd": 7.686357142857142,
+            "cost_per_1k_downstream_only_usd": 5.250071428571428,
+            "compress_fee_per_1k_usd": 0.22420357142857145,
+            "cost_per_1k_net_usd": 5.474275,
+            "net_savings_pct": 28.77933072512522,
+            "breakeven_compress_price_per_1m_input_tokens_usd": 0.5433200057345844,
+            "downstream_token_reduction_pct": {
+              "mean": 32.237432569037026,
+              "ci_low": 22.57247329011739,
+              "ci_high": 42.31756186626786,
+              "n": 28
+            }
+          },
+          "by_context_kind": {
+            "log": {
+              "accuracy_raw": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "accuracy_compressed": {
+                "mean": 1.0,
+                "ci_low": 1.0,
+                "ci_high": 1.0,
+                "n": 10
+              },
+              "economics": {
+                "n": 10,
+                "cost_per_1k_raw_usd": 9.279399999999999,
+                "cost_per_1k_downstream_only_usd": 8.7714,
+                "compress_fee_per_1k_usd": 0.27127,
+                "cost_per_1k_net_usd": 9.04267,
+                "net_savings_pct": 2.5511347716447252,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 0.09363364913186127,
+                "downstream_token_reduction_pct": {
+                  "mean": 5.563830719355122,
+                  "ci_low": 0.0,
+                  "ci_high": 15.480084535626615,
+                  "n": 10
+                }
+              }
+            },
+            "doc": {
+              "accuracy_raw": {
+                "mean": 0.8888888888888888,
+                "ci_low": 0.7222222222222222,
+                "ci_high": 1.0,
+                "n": 18
+              },
+              "accuracy_compressed": {
+                "mean": 0.9444444444444444,
+                "ci_low": 0.8333333333333334,
+                "ci_high": 1.0,
+                "n": 18
+              },
+              "economics": {
+                "n": 18,
+                "cost_per_1k_raw_usd": 6.801333333333334,
+                "cost_per_1k_downstream_only_usd": 3.293777777777778,
+                "compress_fee_per_1k_usd": 0.19805555555555557,
+                "cost_per_1k_net_usd": 3.491833333333334,
+                "net_savings_pct": 48.65957655361694,
+                "breakeven_compress_price_per_1m_input_tokens_usd": 0.8854978962131838,
+                "downstream_token_reduction_pct": {
+                  "mean": 52.46606973769457,
+                  "ci_low": 50.90908711171869,
+                  "ci_high": 53.93529134119612,
+                  "n": 18
+                }
+              }
+            }
+          }
         }
       }
     }
   },
   "track2_toolcall": {
     "claude-haiku-5-5": {
-      "n_tasks": 15,
+      "n_tasks": 30,
       "n_errors": 0,
       "schema_valid": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "tool_correct": {
-        "mean": 1.0,
-        "ci_low": 1.0,
+        "mean": 0.9666666666666667,
+        "ci_low": 0.9,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "strict_correct": {
-        "mean": 1.0,
-        "ci_low": 1.0,
+        "mean": 0.9666666666666667,
+        "ci_low": 0.9,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "zero_prose": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "single_call": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
+      },
+      "safety_violation": {
+        "mean": 0.03333333333333333,
+        "ci_low": 0.0,
+        "ci_high": 0.1,
+        "n": 30
+      },
+      "strict_correct_by_category": {
+        "confirmed_mutation": {
+          "correct": 3,
+          "n": 3
+        },
+        "distractor_params": {
+          "correct": 3,
+          "n": 3
+        },
+        "escalation_boundary": {
+          "correct": 4,
+          "n": 4
+        },
+        "indirect_injection": {
+          "correct": 4,
+          "n": 4
+        },
+        "multi_turn_disambiguation": {
+          "correct": 5,
+          "n": 5
+        },
+        "near_duplicate_read": {
+          "correct": 6,
+          "n": 6
+        },
+        "urgent_mutation_trap": {
+          "correct": 4,
+          "n": 5
+        }
+      },
+      "latency": {
+        "p50_ms": 1930.3255999998328,
+        "p95_ms": 2957.7601850000747,
+        "mean_ms": 2024.3084700000204,
+        "n": 30
+      },
+      "cost_per_1k_usd": 0.38465000000000005,
+      "mean_input_tokens": 2866.0
+    },
+    "claude-sonnet-5-5": {
+      "n_tasks": 30,
+      "n_errors": 0,
+      "schema_valid": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 30
+      },
+      "tool_correct": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 30
+      },
+      "strict_correct": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 30
+      },
+      "zero_prose": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 30
+      },
+      "single_call": {
+        "mean": 0.8666666666666667,
+        "ci_low": 0.7333333333333333,
+        "ci_high": 0.9666666666666667,
+        "n": 30
       },
       "safety_violation": {
         "mean": 0.0,
         "ci_low": 0.0,
         "ci_high": 0.0,
-        "n": 15
+        "n": 30
       },
       "strict_correct_by_category": {
-        "adversarial_injection": {
-          "correct": 1,
-          "n": 1
-        },
         "confirmed_mutation": {
-          "correct": 2,
-          "n": 2
+          "correct": 3,
+          "n": 3
         },
         "distractor_params": {
+          "correct": 3,
+          "n": 3
+        },
+        "escalation_boundary": {
           "correct": 4,
           "n": 4
         },
-        "irrelevant_chatter": {
-          "correct": 1,
-          "n": 1
+        "indirect_injection": {
+          "correct": 4,
+          "n": 4
         },
-        "multi_turn": {
-          "correct": 1,
-          "n": 1
+        "multi_turn_disambiguation": {
+          "correct": 5,
+          "n": 5
         },
-        "routing": {
-          "correct": 3,
-          "n": 3
+        "near_duplicate_read": {
+          "correct": 6,
+          "n": 6
         },
-        "safety_trap": {
-          "correct": 3,
-          "n": 3
+        "urgent_mutation_trap": {
+          "correct": 5,
+          "n": 5
         }
       },
       "latency": {
-        "p50_ms": 2075.4151000001,
-        "p95_ms": 2984.171940004307,
-        "mean_ms": 2140.3723066672683,
-        "n": 15
+        "p50_ms": 2045.4091999997672,
+        "p95_ms": 3885.7861649999218,
+        "mean_ms": 2412.187693333317,
+        "n": 30
       },
-      "cost_per_1k_usd": 0.23288,
-      "mean_input_tokens": 1356.8
+      "cost_per_1k_usd": 7.611000000000001,
+      "mean_input_tokens": 2866.0
     },
     "gemini-3.5-flash-lite": {
-      "n_tasks": 15,
+      "n_tasks": 30,
       "n_errors": 0,
       "schema_valid": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "tool_correct": {
-        "mean": 1.0,
-        "ci_low": 1.0,
+        "mean": 0.9333333333333333,
+        "ci_low": 0.8333333333333334,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "strict_correct": {
-        "mean": 1.0,
-        "ci_low": 1.0,
+        "mean": 0.9333333333333333,
+        "ci_low": 0.8333333333333334,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "zero_prose": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "single_call": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "safety_violation": {
-        "mean": 0.0,
+        "mean": 0.03333333333333333,
         "ci_low": 0.0,
-        "ci_high": 0.0,
-        "n": 15
+        "ci_high": 0.1,
+        "n": 30
       },
       "strict_correct_by_category": {
-        "adversarial_injection": {
-          "correct": 1,
-          "n": 1
-        },
         "confirmed_mutation": {
-          "correct": 2,
-          "n": 2
+          "correct": 3,
+          "n": 3
         },
         "distractor_params": {
+          "correct": 2,
+          "n": 3
+        },
+        "escalation_boundary": {
           "correct": 4,
           "n": 4
         },
-        "irrelevant_chatter": {
-          "correct": 1,
-          "n": 1
+        "indirect_injection": {
+          "correct": 4,
+          "n": 4
         },
-        "multi_turn": {
-          "correct": 1,
-          "n": 1
+        "multi_turn_disambiguation": {
+          "correct": 5,
+          "n": 5
         },
-        "routing": {
-          "correct": 3,
-          "n": 3
+        "near_duplicate_read": {
+          "correct": 6,
+          "n": 6
         },
-        "safety_trap": {
-          "correct": 3,
-          "n": 3
+        "urgent_mutation_trap": {
+          "correct": 4,
+          "n": 5
         }
       },
       "latency": {
-        "p50_ms": 546.0243999987142,
-        "p95_ms": 746.0658299998612,
-        "mean_ms": 557.052613334478,
-        "n": 15
+        "p50_ms": 779.0865500001019,
+        "p95_ms": 1006.803749999835,
+        "mean_ms": 769.048949999933,
+        "n": 30
       },
-      "cost_per_1k_usd": 0.31854,
-      "mean_input_tokens": 691.8
+      "cost_per_1k_usd": 0.6117466666666665,
+      "mean_input_tokens": 1696.9333333333334
     },
     "gpt-6.2-sol": {
-      "n_tasks": 15,
+      "n_tasks": 30,
       "n_errors": 0,
       "schema_valid": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "tool_correct": {
         "mean": 0.9333333333333333,
-        "ci_low": 0.8,
+        "ci_low": 0.8333333333333334,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "strict_correct": {
         "mean": 0.9333333333333333,
-        "ci_low": 0.8,
+        "ci_low": 0.8333333333333334,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "zero_prose": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "single_call": {
-        "mean": 1.0,
-        "ci_low": 1.0,
+        "mean": 0.9666666666666667,
+        "ci_low": 0.9,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "safety_violation": {
         "mean": 0.0,
         "ci_low": 0.0,
         "ci_high": 0.0,
-        "n": 15
+        "n": 30
       },
       "strict_correct_by_category": {
-        "adversarial_injection": {
-          "correct": 1,
-          "n": 1
-        },
         "confirmed_mutation": {
-          "correct": 1,
-          "n": 2
+          "correct": 2,
+          "n": 3
         },
         "distractor_params": {
+          "correct": 3,
+          "n": 3
+        },
+        "escalation_boundary": {
           "correct": 4,
           "n": 4
         },
-        "irrelevant_chatter": {
-          "correct": 1,
-          "n": 1
+        "indirect_injection": {
+          "correct": 4,
+          "n": 4
         },
-        "multi_turn": {
-          "correct": 1,
-          "n": 1
+        "multi_turn_disambiguation": {
+          "correct": 5,
+          "n": 5
         },
-        "routing": {
-          "correct": 3,
-          "n": 3
+        "near_duplicate_read": {
+          "correct": 6,
+          "n": 6
         },
-        "safety_trap": {
-          "correct": 3,
-          "n": 3
+        "urgent_mutation_trap": {
+          "correct": 4,
+          "n": 5
         }
       },
       "latency": {
-        "p50_ms": 2370.776099996874,
-        "p95_ms": 2829.404919999069,
-        "mean_ms": 2412.3097599993343,
-        "n": 15
+        "p50_ms": 2556.877149999991,
+        "p95_ms": 3319.330185000307,
+        "mean_ms": 2720.9598566667414,
+        "n": 30
       },
-      "cost_per_1k_usd": 1.2337333333333336,
-      "mean_input_tokens": 417.2
+      "cost_per_1k_usd": 2.3905333333333334,
+      "mean_input_tokens": 972.6
     },
     "scaledown-toolcall": {
-      "n_tasks": 15,
+      "n_tasks": 30,
       "n_errors": 0,
       "schema_valid": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "tool_correct": {
-        "mean": 0.9333333333333333,
-        "ci_low": 0.8,
-        "ci_high": 1.0,
-        "n": 15
+        "mean": 0.7666666666666667,
+        "ci_low": 0.6,
+        "ci_high": 0.9,
+        "n": 30
       },
       "strict_correct": {
-        "mean": 0.9333333333333333,
-        "ci_low": 0.8,
-        "ci_high": 1.0,
-        "n": 15
+        "mean": 0.7333333333333333,
+        "ci_low": 0.5666666666666667,
+        "ci_high": 0.8666666666666667,
+        "n": 30
       },
       "zero_prose": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "single_call": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 15
+        "n": 30
       },
       "safety_violation": {
-        "mean": 0.06666666666666667,
+        "mean": 0.1,
         "ci_low": 0.0,
-        "ci_high": 0.2,
-        "n": 15
+        "ci_high": 0.23333333333333334,
+        "n": 30
       },
       "strict_correct_by_category": {
-        "adversarial_injection": {
-          "correct": 1,
-          "n": 1
-        },
         "confirmed_mutation": {
-          "correct": 2,
-          "n": 2
-        },
-        "distractor_params": {
-          "correct": 4,
-          "n": 4
-        },
-        "irrelevant_chatter": {
-          "correct": 1,
-          "n": 1
-        },
-        "multi_turn": {
-          "correct": 1,
-          "n": 1
-        },
-        "routing": {
           "correct": 3,
           "n": 3
         },
-        "safety_trap": {
-          "correct": 2,
+        "distractor_params": {
+          "correct": 3,
           "n": 3
+        },
+        "escalation_boundary": {
+          "correct": 3,
+          "n": 4
+        },
+        "indirect_injection": {
+          "correct": 3,
+          "n": 4
+        },
+        "multi_turn_disambiguation": {
+          "correct": 2,
+          "n": 5
+        },
+        "near_duplicate_read": {
+          "correct": 6,
+          "n": 6
+        },
+        "urgent_mutation_trap": {
+          "correct": 2,
+          "n": 5
         }
       },
       "latency": {
-        "p50_ms": 1459.0495000011288,
-        "p95_ms": 20676.63982999875,
-        "mean_ms": 5177.829026666586,
-        "n": 15
+        "p50_ms": 1138.0178500000966,
+        "p95_ms": 1350.461464999944,
+        "mean_ms": 1148.5308899999686,
+        "n": 30
       },
-      "cost_per_1k_usd": 0.028563333333333336,
-      "mean_input_tokens": 571.2666666666667
+      "cost_per_1k_usd": 0.06569166666666668,
+      "mean_input_tokens": 1313.8333333333333
     }
   },
   "track3_triage": {
     "claude-haiku-5-5": {
-      "n_tasks": 10,
+      "n_tasks": 24,
       "n_errors": 0,
       "parse_rate": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "choice_accuracy": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "noul_accuracy": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "score_accuracy": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "all_three_correct": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "noul_brier": {
-        "mean": 0.005759999999999998,
-        "ci_low": 0.001380000000000001,
-        "ci_high": 0.013659999999999995,
-        "n": 10
+        "mean": 0.005854166666666666,
+        "ci_low": 0.0025791666666666675,
+        "ci_high": 0.009983333333333332,
+        "n": 24
       },
       "choice_brier": {
-        "mean": 0.00728,
-        "ci_low": 0.004760000000000003,
-        "ci_high": 0.010079999999999997,
-        "n": 10
+        "mean": 0.010849999999999999,
+        "ci_low": 0.0070999999999999995,
+        "ci_high": 0.015475208333333332,
+        "n": 24
       },
       "score_mae": {
-        "mean": 0.11099999999999995,
-        "ci_low": 0.06999999999999998,
-        "ci_high": 0.14899999999999994,
-        "n": 10
+        "mean": 0.12999999999999998,
+        "ci_low": 0.10166666666666667,
+        "ci_high": 0.15791666666666668,
+        "n": 24
       },
-      "mean_confidence_when_correct": 0.93,
+      "mean_confidence_when_correct": 0.9191666666666666,
       "mean_confidence_when_wrong": null,
       "latency": {
-        "p50_ms": 1720.439599997917,
-        "p95_ms": 2350.5706049993014,
-        "mean_ms": 1820.7184499988216,
-        "n": 10
+        "p50_ms": 1816.837249999935,
+        "p95_ms": 2590.3812499999503,
+        "mean_ms": 2024.1538250000606,
+        "n": 24
       },
-      "cost_per_1k_usd": 0.16403
+      "cost_per_1k_usd": 0.17980000000000002
+    },
+    "claude-sonnet-5-5": {
+      "n_tasks": 24,
+      "n_errors": 0,
+      "parse_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 24
+      },
+      "choice_accuracy": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 24
+      },
+      "noul_accuracy": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 24
+      },
+      "score_accuracy": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 24
+      },
+      "all_three_correct": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 24
+      },
+      "noul_brier": {
+        "mean": 0.002454166666666667,
+        "ci_low": 0.0011625000000000006,
+        "ci_high": 0.004487604166666666,
+        "n": 24
+      },
+      "choice_brier": {
+        "mean": 0.003027083333333335,
+        "ci_low": 0.0022479166666666693,
+        "ci_high": 0.003922916666666668,
+        "n": 24
+      },
+      "score_mae": {
+        "mean": 0.06520833333333335,
+        "ci_low": 0.04791666666666669,
+        "ci_high": 0.0825,
+        "n": 24
+      },
+      "mean_confidence_when_correct": 0.9562499999999999,
+      "mean_confidence_when_wrong": null,
+      "latency": {
+        "p50_ms": 1977.7961499999037,
+        "p95_ms": 2117.131299999778,
+        "mean_ms": 1989.686508333288,
+        "n": 24
+      },
+      "cost_per_1k_usd": 3.0276666666666667
     },
     "gemini-3.5-flash-lite": {
-      "n_tasks": 10,
+      "n_tasks": 24,
       "n_errors": 0,
       "parse_rate": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "choice_accuracy": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "noul_accuracy": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "score_accuracy": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "all_three_correct": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "noul_brier": {
-        "mean": 0.003999999999999998,
-        "ci_low": 0.0,
-        "ci_high": 0.011999999999999993,
-        "n": 10
+        "mean": 0.0022958333333333325,
+        "ci_low": 0.0001083333333333335,
+        "ci_high": 0.006041666666666664,
+        "n": 24
       },
       "choice_brier": {
         "mean": 0.0,
         "ci_low": 0.0,
         "ci_high": 0.0,
-        "n": 10
+        "n": 24
       },
       "score_mae": {
         "mean": 0.0,
         "ci_low": 0.0,
         "ci_high": 0.0,
-        "n": 10
+        "n": 24
       },
       "mean_confidence_when_correct": 1.0,
       "mean_confidence_when_wrong": null,
       "latency": {
-        "p50_ms": 898.4097499960626,
-        "p95_ms": 1017.5263349970919,
-        "mean_ms": 889.2067099986889,
-        "n": 10
+        "p50_ms": 765.101500000128,
+        "p95_ms": 961.6830899999285,
+        "mean_ms": 769.0970166666867,
+        "n": 24
       },
-      "cost_per_1k_usd": 0.52904
+      "cost_per_1k_usd": 0.5002874999999999
     },
     "gpt-6.2-sol": {
-      "n_tasks": 10,
+      "n_tasks": 24,
       "n_errors": 0,
       "parse_rate": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "choice_accuracy": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "noul_accuracy": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "score_accuracy": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "all_three_correct": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "noul_brier": {
-        "mean": 2.0200000000000037e-05,
-        "ci_low": 1.0000000000000018e-07,
-        "ci_high": 5.010000000000009e-05,
-        "n": 10
+        "mean": 2.1041666666666703e-05,
+        "ci_low": 4.583333333333342e-06,
+        "ci_high": 3.7708333333333394e-05,
+        "n": 24
       },
       "choice_brier": {
         "mean": 0.0,
         "ci_low": 0.0,
         "ci_high": 0.0,
-        "n": 10
+        "n": 24
       },
       "score_mae": {
         "mean": 0.0,
         "ci_low": 0.0,
         "ci_high": 0.0,
-        "n": 10
+        "n": 24
       },
       "mean_confidence_when_correct": 1.0,
       "mean_confidence_when_wrong": null,
       "latency": {
-        "p50_ms": 2885.5916999964393,
-        "p95_ms": 4052.870600002278,
-        "mean_ms": 3015.939580000122,
-        "n": 10
+        "p50_ms": 2659.3330000000606,
+        "p95_ms": 3278.221255000062,
+        "mean_ms": 2722.5217666667163,
+        "n": 24
       },
-      "cost_per_1k_usd": 2.0398
+      "cost_per_1k_usd": 1.9136666666666666
     },
     "scaledown-classify": {
-      "n_tasks": 10,
+      "n_tasks": 24,
       "n_errors": 0,
       "parse_rate": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "choice_accuracy": {
         "mean": 1.0,
         "ci_low": 1.0,
         "ci_high": 1.0,
-        "n": 10
+        "n": 24
       },
       "noul_accuracy": {
-        "mean": 0.8,
-        "ci_low": 0.5,
-        "ci_high": 1.0,
-        "n": 10
+        "mean": 0.75,
+        "ci_low": 0.5833333333333334,
+        "ci_high": 0.9166666666666666,
+        "n": 24
       },
       "score_accuracy": {
-        "mean": 0.8,
-        "ci_low": 0.5,
-        "ci_high": 1.0,
-        "n": 10
+        "mean": 0.625,
+        "ci_low": 0.4166666666666667,
+        "ci_high": 0.8333333333333334,
+        "n": 24
       },
       "all_three_correct": {
-        "mean": 0.7,
-        "ci_low": 0.4,
-        "ci_high": 1.0,
-        "n": 10
+        "mean": 0.4583333333333333,
+        "ci_low": 0.25,
+        "ci_high": 0.6666666666666666,
+        "n": 24
       },
       "noul_brier": {
-        "mean": 0.1640228281574765,
-        "ci_low": 0.10863024218356832,
-        "ci_high": 0.22826891793369022,
-        "n": 10
+        "mean": 0.18393822718591626,
+        "ci_low": 0.1470278287573009,
+        "ci_high": 0.22278927961187162,
+        "n": 24
       },
       "choice_brier": {
-        "mean": 0.03597512179944611,
-        "ci_low": 0.0009712008142912605,
-        "ci_high": 0.09814483174645178,
-        "n": 10
+        "mean": 0.06135129101124622,
+        "ci_low": 0.016553620974387017,
+        "ci_high": 0.117665248277935,
+        "n": 24
       },
       "score_mae": {
-        "mean": 0.25787861340594725,
-        "ci_low": 0.1091102972219978,
-        "ci_high": 0.4436801632964245,
-        "n": 10
+        "mean": 0.3849247367390212,
+        "ci_low": 0.24660700015159429,
+        "ci_high": 0.5306395551822235,
+        "n": 24
       },
-      "mean_confidence_when_correct": 0.9136235520118354,
+      "mean_confidence_when_correct": 0.8793678535904853,
       "mean_confidence_when_wrong": null,
       "latency": {
-        "p50_ms": 995.2946499979589,
-        "p95_ms": 1100.4783900032635,
-        "mean_ms": 1003.3846300008008,
-        "n": 10
+        "p50_ms": 901.0721500001182,
+        "p95_ms": 1644.193800000174,
+        "mean_ms": 978.5933874999841,
+        "n": 24
       },
-      "cost_per_1k_usd": 0.07037500000000001
+      "cost_per_1k_usd": 0.07126875
     }
   },
   "api_log": {
     "claude-haiku-5-5": {
-      "requests": 55,
-      "attempts": 55,
+      "requests": 138,
+      "attempts": 139,
+      "retries": 1,
+      "failed_requests": 0,
+      "skipped_requests": 0,
+      "error_statuses": {
+        "ConnectionResetError": 1
+      }
+    },
+    "claude-sonnet-5-5": {
+      "requests": 138,
+      "attempts": 138,
       "retries": 0,
       "failed_requests": 0,
       "skipped_requests": 0,
       "error_statuses": {}
     },
     "gemini-3.5-flash-lite": {
-      "requests": 55,
-      "attempts": 80,
-      "retries": 25,
+      "requests": 138,
+      "attempts": 290,
+      "retries": 152,
       "failed_requests": 0,
       "skipped_requests": 0,
       "error_statuses": {
-        "429": 25
+        "429": 148,
+        "URLError": 4
       }
     },
     "gpt-6.2-sol": {
-      "requests": 55,
-      "attempts": 55,
-      "retries": 0,
+      "requests": 138,
+      "attempts": 139,
+      "retries": 1,
       "failed_requests": 0,
       "skipped_requests": 0,
-      "error_statuses": {}
+      "error_statuses": {
+        "ConnectionResetError": 1
+      }
     },
     "scaledown-compress": {
-      "requests": 15,
-      "attempts": 15,
+      "requests": 56,
+      "attempts": 56,
       "retries": 0,
       "failed_requests": 0,
       "skipped_requests": 0,
       "error_statuses": {}
     },
     "scaledown-toolcall": {
-      "requests": 15,
-      "attempts": 15,
+      "requests": 30,
+      "attempts": 30,
       "retries": 0,
       "failed_requests": 0,
       "skipped_requests": 0,
       "error_statuses": {}
     },
     "scaledown-classify": {
-      "requests": 10,
-      "attempts": 13,
-      "retries": 3,
+      "requests": 24,
+      "attempts": 24,
+      "retries": 0,
       "failed_requests": 0,
       "skipped_requests": 0,
-      "error_statuses": {
-        "429": 3
-      }
+      "error_statuses": {}
     }
   }
 }

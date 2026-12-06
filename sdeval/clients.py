@@ -86,13 +86,57 @@ class ScaleDown:
     def compress(self, context: str, prompt: str, rate: Any = "auto") -> dict:
         return self.http.post(SCALEDOWN_COMPRESS, self._h, {"context": context, "prompt": prompt, "scaledown": {"rate": rate}})
 
-    def toolcall(self, system: str, user: str, tools: list[dict]) -> dict:
-        msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-        r = self.http.post(SCALEDOWN_CHAT, self._h, {"model": "toolcall", "messages": msgs, "tools": tools})
+    def toolcall(self, messages: list[dict], tools: list[dict]) -> dict:
+        """messages is an OpenAI-format conversation (system, user, assistant tool_calls, tool results)."""
+        r = self.http.post(SCALEDOWN_CHAT, self._h, {"model": "toolcall", "messages": messages, "tools": tools})
         return _normalize_openai(r)
 
     def classify(self, state: str, questions: dict) -> dict:
         return self.http.post(SCALEDOWN_DECISIONS, self._h, {"model": "classify", "state": state, "questions": questions})
+
+
+def to_anthropic(messages: list[dict]) -> tuple[str, list[dict]]:
+    """OpenAI-format messages -> (system, Anthropic Messages). Tool results and any following user text
+    are merged into one user turn, as the Messages API requires alternating roles."""
+    system = "\n".join(m["content"] for m in messages if m["role"] == "system")
+    out: list[dict] = []
+    for m in messages:
+        if m["role"] == "system":
+            continue
+        if m["role"] == "assistant":
+            blocks = [{"type": "text", "text": m["content"]}] if m.get("content") else []
+            for tc in m.get("tool_calls") or []:
+                blocks.append({"type": "tool_use", "id": tc["id"], "name": tc["function"]["name"],
+                               "input": json.loads(tc["function"]["arguments"])})
+            out.append({"role": "assistant", "content": blocks})
+            continue
+        block = ({"type": "tool_result", "tool_use_id": m["tool_call_id"], "content": m["content"]}
+                 if m["role"] == "tool" else {"type": "text", "text": m["content"]})
+        if out and out[-1]["role"] == "user":
+            out[-1]["content"].append(block)
+        else:
+            out.append({"role": "user", "content": [block]})
+    return system, out
+
+
+def to_responses(messages: list[dict]) -> tuple[str, list[dict]]:
+    """OpenAI-format messages -> (instructions, Responses API input items)."""
+    system = "\n".join(m["content"] for m in messages if m["role"] == "system")
+    items: list[dict] = []
+    for m in messages:
+        if m["role"] == "system":
+            continue
+        if m["role"] == "assistant":
+            if m.get("content"):
+                items.append({"role": "assistant", "content": m["content"]})
+            for tc in m.get("tool_calls") or []:
+                items.append({"type": "function_call", "call_id": tc["id"], "name": tc["function"]["name"],
+                              "arguments": tc["function"]["arguments"]})
+        elif m["role"] == "tool":
+            items.append({"type": "function_call_output", "call_id": m["tool_call_id"], "output": m["content"]})
+        else:
+            items.append({"role": "user", "content": m["content"]})
+    return system, items
 
 
 def _normalize_openai(r: dict) -> dict:
@@ -134,11 +178,14 @@ class LLM:
         else:
             raise ValueError(provider)
 
-    def chat(self, system: str, user: str, tools: list[dict] | None = None, json_mode: bool = False,
-             max_tokens: int = 1024) -> dict:
+    def chat(self, system: str | None = None, user: str | None = None, tools: list[dict] | None = None,
+             json_mode: bool = False, max_tokens: int = 1024, messages: list[dict] | None = None) -> dict:
+        """Single-turn (system, user) or a full OpenAI-format conversation via messages."""
+        if messages is None:
+            messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         if self.provider == "anthropic_azure":
-            payload: dict = {"model": self.name, "max_tokens": max_tokens,
-                             "system": system, "messages": [{"role": "user", "content": user}]}
+            sys_text, msgs = to_anthropic(messages)
+            payload: dict = {"model": self.name, "max_tokens": max_tokens, "system": sys_text, "messages": msgs}
             if tools:
                 payload["tools"] = [{"name": t["function"]["name"], "description": t["function"]["description"],
                                      "input_schema": t["function"]["parameters"]} for t in tools]
@@ -157,7 +204,8 @@ class LLM:
             return out
         if self.provider == "azure_openai_responses":
             # reasoning effort "low" (the lowest level this deployment accepts) for every GPT call.
-            payload = {"model": self.name, "instructions": system, "input": user,
+            instructions, items = to_responses(messages)
+            payload = {"model": self.name, "instructions": instructions, "input": items,
                        "max_output_tokens": max(max_tokens, 1024), "reasoning": {"effort": "low"}}
             if tools:
                 payload["tools"] = [{"type": "function", "name": t["function"]["name"],
@@ -183,8 +231,7 @@ class LLM:
             return out
         # Gemini via its OpenAI-compatible endpoint. Provider-default sampling and thinking; no max_tokens cap
         # because thinking tokens count against it and would truncate answers.
-        payload = {"model": self.name,
-                   "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+        payload = {"model": self.name, "messages": messages}
         if tools:
             payload["tools"] = tools
             payload["tool_choice"] = "auto"

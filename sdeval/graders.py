@@ -11,14 +11,17 @@ import jsonschema
 
 # ----------------------------- Track 1 --------------------------------------
 
-def grade_needle_answer(answer: str | None, gold: list[list[str]]) -> bool:
-    """Exact if every gold group has at least one regex alternative found in the answer.
+def grade_needle_answer(answer: str | None, gold: list[list[str]], forbid: list[str] | None = None) -> bool:
+    """Exact if every gold group has at least one regex alternative found in the answer and no
+    forbid regex (a superseded, rejected or distractor value) appears in it.
 
     Each group is a list of case-insensitive regexes. Groups are AND-ed, alternatives OR-ed.
     """
     if not answer:
         return False
     text = answer.lower()
+    if any(re.search(p, text, flags=re.IGNORECASE) for p in forbid or []):
+        return False
     return all(any(re.search(p, text, flags=re.IGNORECASE) for p in group) for group in gold)
 
 

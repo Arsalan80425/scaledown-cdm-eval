@@ -8,6 +8,5 @@ The 429 body says the API key is on a free tier capped at 20 generate-content re
 26 to 62 seconds each because the model was under heavy demand.
 
 Because 78% of that baseline's requests failed, its accuracy numbers would only reflect quota errors, not model quality.
-The reported run repeats all 40 tasks for every system and uses Gemini 3.5 Flash-Lite as the second baseline.
-This run's ScaleDown and Claude Haiku 5.5 traces are complete and can be compared with the reported run to check how
-much results vary between runs.
+This run used a smaller, earlier task set (15 + 15 + 10 tasks) with a single compression rate, so it is not comparable
+with the reported results and is excluded from every number and chart.

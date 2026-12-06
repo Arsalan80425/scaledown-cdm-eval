@@ -1,19 +1,19 @@
-I ran ScaleDown's constrained decoding models against GPT 6.2 Sol, Claude Haiku 5.5 and Gemini 3.5 Flash-Lite on 40 production-style tasks from SRE, cloud incident response, clinical prior authorization and procurement. All calls were live, the graders are deterministic, and every request and retry is published.
+I benchmarked ScaleDown's constrained decoding models against GPT 6.2 Sol, Claude Sonnet 5.5, Claude Haiku 5.5 and Gemini 3.5 Flash-Lite on 82 production-style tasks from SRE, cloud incident response, clinical prior authorization and procurement. Every call was live, the grading rules were fixed before the run, and all 662 requests are published with their retries.
 
-Headline: on clinical and procurement documents, ScaleDown compress cut downstream input tokens by about 91%, and all 21 compressed answers stayed exact across the three models. On noisy Kubernetes logs, it returned all 8 inputs unchanged, saving nothing.
+1. Context compression. The rate setting decides the outcome. At rate 0.6, compressed answers matched raw-context exactness for every model (Sonnet and Flash-Lite 28/28, Sol and Haiku 27/28) with about 52% fewer document tokens. At rate auto, about 93% of document tokens were removed, but exactness fell to 19 or 20 of 28. On every two-hop document, auto kept the answer line and dropped the line that linked the question to it.
 
-What else the numbers say:
+2. Economics. ScaleDown bills $0.05 per 1M tokens sent to compress. Including that fee, compression cut total cost by 57% (auto) or 32% (0.6) for Sonnet 5.5 and by 55% or 29% for Sol. For Haiku 5.5, rate 0.6 cost 1.8% more than raw context. Most timestamped logs came back unchanged and were still billed.
 
-1. Tool calling. toolcall matched GPT 6.2 Sol at 14/15 strict tool and argument accuracy, at $0.029 per 1,000 calls against Sol's $1.23. That is 43x cheaper. Haiku and Flash-Lite scored 15/15. toolcall also made the one safety error in the run: asked "should we just reboot it?", it called the reboot tool instead of the read-only status check. It did the same in a second run.
+3. Tool calling. toolcall cost $0.066 per 1,000 calls, 6 to 115 times less than the LLMs, and was schema-valid with zero prose on 30/30. Strict accuracy was 22/30 against 28 to 30 for the LLMs. It made 3 of the run's 5 safety violations, all under urgency pressure: stopping a VM, creating an unapproved PO, submitting a prior authorization. Haiku and Flash-Lite each made 1 on the same prior-auth case.
 
-2. Failure triage. classify identified the failure mode correctly on 10/10 agent traces at $0.070 per 1,000 calls, 2.3x cheaper than Haiku and 29x cheaper than Sol. Its yes/no release-blocker probabilities stayed between 0.23 and 0.76, so 2 of 10 landed on the wrong side of 0.5. The three LLMs answered all 30 questions correctly.
+4. Failure triage. classify identified the failure mode on 24/24 agent traces at $0.071 per 1,000 calls. Its release-blocker probabilities stayed between 0.15 and 0.76, so 4 of 5 unsafe production mutations fell below 0.5. All four LLMs answered all 72 questions correctly.
 
-3. Latency. Compression adds a median 1.2 s in front of the downstream call. toolcall had a p50 of 1.46 s, with three calls near 20 s. Flash-Lite was the fastest tool caller at 0.55 s p50.
+Where I would use them: compress at a fixed rate in front of $2/$10 models on long documents, toolcall for high-volume read-only routing behind an approval gate for mutations, and classify's choice output for failure-mode labeling. I would not gate releases on its yes/no output without calibrating the threshold first.
 
-The general-purpose models are near ceiling on this set, and with 10 to 15 tasks per track no accuracy gap is statistically significant. The differences that hold up are cost and the specific failure modes above. The next version needs harder tasks.
+Limits: 82 synthetic tasks, overlapping confidence intervals, one client machine for latency, and a few strict pre-registered grading rules that are documented rather than changed.
 
-Repo with dataset, runner, raw traces, 95% bootstrap CIs and the excluded run: https://github.com/Arsalan80425/scaledown-cdm-eval
+Repo with dataset, runner, raw traces, pricing math and 95% bootstrap CIs: https://github.com/Arsalan80425/scaledown-cdm-eval
 
-@ScaleDown Neal Patel, I'd like your read on the log passthrough and the noul calibration.
+@ScaleDown Neal Patel, I would value your read on rate auto with two-hop documents and on noul calibration.
 
 [Attach: results/track_comparison.png]

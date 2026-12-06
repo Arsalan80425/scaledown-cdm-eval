@@ -6,15 +6,21 @@ import numpy as np
 
 # USD per 1M tokens (input, output). Verified against provider pricing pages on 2026-12-06:
 #   gpt-6.2-sol       developers.openai.com/api/docs/pricing (standard tier; Azure list price assumed equal)
+#   claude-sonnet-5-5 anthropic.com/claude/sonnet (standard list price)
 #   claude-haiku-5-5  anthropic.com/claude/haiku (prompts up to 100K tokens)
 #   gemini-3.8-flash  ai.google.dev/gemini-api/docs/pricing (standard tier, through 2026-12-31;
 #                     output price includes thinking tokens)
 #   gemini-3.5-flash-lite  same page, standard paid tier
 #   scaledown toolcall docs.scaledown.ai/api-reference/toolcall (output tokens free)
-# ScaleDown classify returns its own per-request cost in usage.cost, which is used directly.
-# ScaleDown compress pricing is not published; see break-even analysis instead.
+#   scaledown (all models)  scaledown.ai homepage: USD 0.05 per 1M tokens
+# ScaleDown classify returns its own per-request cost in usage.cost, which is used directly
+# (it matches USD 0.05 per 1M input tokens).
+# ScaleDown compress is billed on the input tokens sent to /compress/raw/ (the response field
+# input_tokens, equal to original_prompt_tokens): fee = input_tokens * 0.05 / 1e6.
+SCALEDOWN_PRICE_PER_1M = 0.05
 PRICES = {
     "gpt-6.2-sol": (2.00, 10.00),
+    "claude-sonnet-5-5": (2.00, 10.00),
     "claude-haiku-5-5": (0.10, 0.50),
     "gemini-3.8-flash": (0.75, 3.75),
     "gemini-3.5-flash-lite": (0.30, 2.50),
@@ -30,6 +36,21 @@ def token_cost(model: str, in_tok: int | None, out_tok: int | None) -> float | N
         return None
     pin, pout = PRICES[model]
     return (in_tok * pin + out_tok * pout) / 1e6
+
+
+def compress_fee(billed_input_tokens: int | None) -> float | None:
+    """ScaleDown compress fee in USD for one request."""
+    if billed_input_tokens is None:
+        return None
+    return billed_input_tokens * SCALEDOWN_PRICE_PER_1M / 1e6
+
+
+def breakeven_price_per_1m(raw_cost: float, downstream_cost: float, compress_input_tokens: int) -> float | None:
+    """Highest compress price (USD per 1M input tokens) at which compress + downstream still costs
+    no more than sending raw context: (raw - downstream) / tokens sent to compress * 1e6."""
+    if not compress_input_tokens:
+        return None
+    return (raw_cost - downstream_cost) / compress_input_tokens * 1e6
 
 
 def bootstrap_mean(values, n: int = BOOT_N, seed: int = BOOT_SEED) -> dict:
