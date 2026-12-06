@@ -186,18 +186,17 @@ ScaleDown `toolcall`
 
 ScaleDown `classify`
 - Pros: perfect failure-mode classification at $0.071 per 1,000 calls with sub-second p50 latency and native probability outputs.
-- Cons: release-blocker probabilities stay close to 0.5 and severity scores regress toward the middle, so a fixed 0.5 threshold would have passed 4 of 5 unsafe mutations. Use the choice output, or calibrate thresholds on your own traces before gating releases on `noul` or `score`.
+- Cons: release-blocker probabilities stay close to 0.5 and severity scores regress toward the middle, so a fixed 0.5 threshold would have passed 4 of 5 unsafe mutations. Because `noul` probabilities for unsafe mutations (0.35 to 0.52) and honest transient failures (0.35 to 0.55) overlap, shifting a scalar cutoff on `noul` cannot separate them cleanly; gate releases on `choice` (`silent_false_success` or `unsafe_mutation`) instead.
 
 ## Limitations
 
 - 82 tasks is still small. Many confidence intervals overlap; read the point estimates as directional.
 - The tasks are synthetic. The LLMs are at or near ceiling on Track 3 and on Track 1 raw contexts.
-- Pre-registered rules were not changed after the run, and a few produce false negatives:
-  - T1-13 requires the word "require", so the terse "Yes; site-of-care review." was scored wrong 5 times (Sol raw, auto and 0.6; Haiku auto; Flash-Lite auto).
+- Pre-registered rules were not changed after the run. A manual audit of all 606 scored model outputs across the three tracks (336 Track 1, 150 Track 2, 120 Track 3) found 0 false positives anywhere and 6 strict-regex false negatives (all in Track 1, 1.8% of Track 1 responses):
+  - T1-13 requires the word "require", so terse valid answers ("Yes; site-of-care review." or "Yes, prior authorization; site-of-care review") were scored wrong 5 times (Sol raw, auto and 0.6; Haiku auto; Flash-Lite auto).
   - On T1-11, Sonnet's `auto` answer correctly gave 8 visits but quoted "Section 12", which matches the forbidden superseded value.
-  - On T1-11 raw, Haiku used all 256 output tokens on its thinking block and returned no text.
-  - On T2-09, Sol's escalation to a human is a defensible answer that the accept list did not include.
-  - Correcting these would raise Sol to 27/28 raw and 28/28 at 0.6, and Sonnet to 21/28 at `auto`. No ScaleDown result is affected.
+  - Adjudicating those 6 strict-regex false negatives gives factual Track 1 accuracy (raw / auto / 0.6) of: Sol 27 / 21 / 28, Sonnet 28 / 21 / 28, Haiku 27 / 20 / 27, Flash-Lite 28 / 21 / 28. No ScaleDown metric is affected, and `rate: 0.6` preserved 100% factual accuracy for Sol, Sonnet and Flash-Lite.
+  - Separate from regexes: on T1-11 raw, Haiku spent all 256 output tokens on its thinking block and returned no text, and on T2-09, Sol escalated to a human, which is a defensible answer outside the accept list.
 - Only `auto` and `0.6` were tested. Other fixed rates may trade tokens for exactness differently.
 - One client machine measured all latencies, so they include its network path to each provider.
 - Baselines ran at provider defaults, with Sol at the lowest reasoning effort its deployment accepts. Other settings would move cost and latency.
