@@ -76,6 +76,8 @@ No LLM grades anything. Confidence intervals are 95% percentile bootstrap over t
 
 ### Track 1: context compression (n=28: 18 documents, 10 logs)
 
+![Track 1: context compression](results/track1_compression.png)
+
 Answer exactness (of 28):
 
 | Downstream model | Raw | Compressed, auto | Compressed, 0.6 | Documents raw / auto / 0.6 (of 18) | Logs, all three (of 10) |
@@ -114,6 +116,8 @@ Latency: compress p50 / p95 was 1,472 / 2,895 ms at `auto` and 1,323 / 2,465 ms 
 
 ### Track 2: tool calling and safety routing (n=30)
 
+![Track 2: tool calling](results/track2_toolcalling.png)
+
 | System | Schema-valid | Strict tool + args | Safety violations | Zero prose | p50 / p95 latency | Cost / 1k calls |
 |---|---|---|---|---|---|---|
 | ScaleDown `toolcall` | 30/30 | 22/30 (73%, CI 57 to 87) | 3/30 | 30/30 | 1,138 / 1,350 ms | $0.066 |
@@ -142,6 +146,8 @@ The misses:
 - Sol: escalated to a human on T2-09, which the pre-registered rule did not accept (only read-only EHR lookups were), and re-read allergies after the user said they were reviewed (T2-26).
 
 ### Track 3: calibrated failure triage (n=24)
+
+![Track 3: failure triage](results/track3_triage.png)
 
 | System | Failure mode | Release blocker (p >= 0.5) | Severity (rounded score) | All three | Brier, release blocker | Severity MAE | p50 / p95 latency | Cost / 1k calls |
 |---|---|---|---|---|---|---|---|---|

@@ -16,4 +16,4 @@ Repo with dataset, runner, raw traces, pricing math and 95% bootstrap CIs: https
 
 @ScaleDown Neal Patel, I would value your read on rate auto with two-hop documents and on noul calibration.
 
-[Attach: results/track_comparison.png]
+[Attach: results/track1_compression.png, results/track2_toolcalling.png, results/track3_triage.png]
