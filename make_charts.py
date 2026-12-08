@@ -188,7 +188,7 @@ def add_header(fig, eyebrow, title, deck, right_tag="Dec 2026  ·  82 synthetic 
 
 
 def add_footer(fig, left="Source: github.com/Arsalan80425/scaledown-cdm-eval  ·  Pre-registered deterministic graders  ·  95% bootstrap CI (10k resamples)",
-               right="Mohammed Arsalan · Infravox AI"):
+               right="Mohammed Arsalan"):
     fig.text(0.024, 0.024, left, fontfamily=FONT_UI, fontsize=8.3, color=MUTED, ha="left", va="bottom")
     fig.text(0.976, 0.024, right, fontfamily=FONT_MONO, fontsize=8.1, color=MUTED, ha="right", va="bottom")
 

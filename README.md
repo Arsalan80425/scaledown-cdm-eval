@@ -4,7 +4,7 @@ A reproducible benchmark comparing three of ScaleDown's constrained decoding mod
 
 Every number here comes from one live run on 2026-12-06 (UTC). All 662 requests and every retry are stored in `results/raw_traces.jsonl`. The charts are rendered from `results/summary.json` by code. An offline test re-grades every trace against the pre-registered rules and checks the result against the summary.
 
-Author: Mohammed Arsalan, Head of AI and Autonomous Systems, Infravox AI. Portfolio: https://arsalan-804.netlify.app. Related benchmark: [DecisionBoundaryBench](https://decisionboundarybench.pages.dev). GitHub: https://github.com/Arsalan80425
+Author: Mohammed Arsalan. Portfolio: https://arsalan-804.netlify.app. Related benchmark: [DecisionBoundaryBench](https://decisionboundarybench.pages.dev). GitHub: https://github.com/Arsalan80425
 
 ![Per-track results](results/track_comparison.png)
 ![Cost vs accuracy](results/pareto_cost_vs_accuracy.png)
